@@ -288,24 +288,24 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
   <div class="wrap">
     <span>© 2026 Sunshine Realty · Huger, SC · <a class="phone" href="tel:+18432912704">843.291.2704</a></span>
     <span>Matt Yinger</span>
+    <span>Sister business: <a href="https://sunshinetranslationservices.com/">Sunshine Translation Services</a></span>
   </div>
 </footer>
 
 <script>
-var WEB3FORMS_KEY = 'c9bae269-04a7-48e7-b500-3e5b9ed5c1d8';
+var FORM_URL = 'https://script.google.com/macros/s/AKfycbwZ7ucaD4Xn64LQfxrj3tuMoM6WNJD6VsVWIiXQ70zXOThKeSREfRyUdkcLeKzKsKgZ/exec';
 document.getElementById('msg').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target, s = document.getElementById('f-status'), b = document.getElementById('f-send');
   if (!f.checkValidity()) { s.textContent = 'Please add your name, a valid email and a message.'; return; }
-  var data = new FormData(f);
-  data.append('access_key', WEB3FORMS_KEY);
-  data.append('subject', 'Records research: ' + data.get('topic'));
-  data.append('from_name', 'sunshinerealtycharleston.com');
+  var data = new URLSearchParams(new FormData(f));
+  data.set('topic', 'Records research: ' + data.get('topic'));
+  data.append('site', 'realty'); data.append('lang', 'en'); data.append('page', location.pathname);
   b.disabled = true; s.textContent = 'Sending…';
-  fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+  fetch(FORM_URL, { method: 'POST', body: data })
     .then(function (r) { return r.json(); })
     .then(function (j) {
-      if (j.success) { f.reset(); s.textContent = 'Thank you. Matt will be in touch soon.'; }
+      if (j.ok) { f.reset(); s.textContent = 'Thank you. Matt will be in touch soon, and a confirmation is on its way to your inbox.'; }
       else { s.textContent = 'Sorry, that didn\'t go through. Please call 843.291.2704.'; }
     })
     .catch(function () { s.textContent = 'Sorry, that didn\'t go through. Please call 843.291.2704.'; })
