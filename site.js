@@ -56,7 +56,7 @@
     hfe: 'Эл. почта', hfe2: 'Дополнительная эл. почта', hfcc: 'Код страны', hfmo: 'Мобильный (чтобы Мэтт мог вам написать)', hfho: 'Домашний телефон',
     hfaddr: 'Нынешний домашний адрес (по желанию)', hfad1: 'Адрес', hfad2: 'Адрес, строка 2', hfci: 'Город', hfst: 'Штат', hfzip: 'Индекс',
     hf1: 'Что вы ищете', hfpt: 'Тип недвижимости', hpt1: 'Дом (жилая)', hpt2: 'Многоквартирный дом', hpt3: 'Земля', hpt4: 'Аренда',
-    hfsub: 'Вид дома', hfar: 'Районы (районы MLS; можно несколько)', hfcz: 'Города, индексы или посёлки, которые вам нравятся',
+    hfsub: 'Вид дома', hfco: 'Округ (можно несколько)', hfco2: 'Другие округа Южной Каролины', hfcy: 'Город', hfzc: 'Индекс', hfsd: 'Посёлок (subdivision)',
     hfp1: 'Цена от ($)', hfp2: 'Цена до ($)', hfbd: 'Спален, не меньше', hfbf: 'Полных ванных, не меньше', hfbh: 'Гостевых санузлов, не меньше',
     hfsq: 'Площадь, кв. футов, не меньше', hfac: 'Участок, акров, не меньше', hfyb: 'Год постройки, от',
     hfwh: 'Когда планируете переезд?', hw1: 'В ближайшие 3 месяца', hw2: 'Через 3–6 месяцев', hw3: 'Через 6–12 месяцев', hw4: 'Пока просто смотрю',
@@ -130,7 +130,7 @@
     var s = document.getElementById('hs-status'), b = hsf.querySelector('button[type=submit]');
     if (!hsf.checkValidity()) { s.textContent = t('hs_missing'); return; }
     var f = new FormData(hsf), v = function (k) { return (f.get(k) || '').toString().trim(); };
-    var areas = f.getAll('area');
+    var counties = f.getAll('county');
     var full = [v('first'), v('middle'), v('last')].filter(Boolean).join(' ');
     var L = [
       'NEW MLS CONTACT REQUEST (website) - enter in Flexmls > Contact Management > Add Contact',
@@ -144,8 +144,8 @@
       'Create a Portal Account for this Contact: YES (client asked for the invitation)',
       '', '[Saved search - Quick Search template]',
       'Template: ' + v('ptype'), 'Status: Active', 'Sub-Type: ' + (v('subtype') || 'Any'),
-      'Area: ' + (areas.length ? areas.join('; ') : 'Any'),
-      'City / Zip / Subdivision: ' + v('places'),
+      'County: ' + (counties.length ? counties.join('; ') : 'Any'),
+      'City: ' + v('cityw'), 'Zip Code: ' + v('zipw'), 'Subdivision: ' + v('subdiv'),
       'List Price: ' + (v('price_min') || '-') + ' to ' + (v('price_max') || '-'),
       'Total Beds (min): ' + (v('beds') || 'Any'), 'Total Baths - Full (min): ' + (v('baths') || 'Any'), 'Total Baths - Half (min): ' + (v('halfbaths') || 'Any'),
       'Total Apx SqFt (min): ' + v('sqft'), 'Acreage (min): ' + v('acres'), 'Year Built (from): ' + v('year'),

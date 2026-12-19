@@ -102,6 +102,7 @@ html:lang(ru) .smile{font-family:"Marck Script",cursive;font-size:2rem}
 .hsform{display:block!important;margin-top:28px}.hsform form{max-width:900px}.hsform h3{margin:6px 0 0}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:12px;margin:0}legend{font-size:.9rem;font-weight:600;padding:0 6px}
+.areas.cty{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:none}details summary{cursor:pointer;font-size:.9rem;margin:4px 0}
 .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px;max-height:260px;overflow:auto;padding-right:6px}
 label.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem}label.ck input{margin-top:.25em}label.agree{font-weight:600}
 @media(max-width:760px){.row3{grid-template-columns:minmax(0,1fr)}}
@@ -305,59 +306,63 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
         <label><span data-i="hfpt">Property type</span><select name="ptype"><option value="1 - Residential" data-i="hpt1">Home (Residential)</option><option value="2 - Multi-Family" data-i="hpt2">Multi-family</option><option value="3 - Vacant Land" data-i="hpt3">Land (Vacant Land)</option><option value="4 - Rental" data-i="hpt4">Rental</option></select></label>
         <label><span data-i="hfsub">Kind of home</span><select name="subtype"><option value="">Any</option><option>Single Family Detached</option><option>Single Family Attached</option><option>Mfg/Mobile Home</option><option>Fractional Ownership</option><option>Other</option></select></label>
       </div>
-      <fieldset><legend data-i="hfar">Areas (MLS areas; pick any)</legend>
-        <div class="areas">
-          <label class="ck"><input type="checkbox" name="area" value="11 - West of the Ashley Inside I-526">11 - West of the Ashley Inside I-526</label>
-          <label class="ck"><input type="checkbox" name="area" value="12 - West of the Ashley Outside I-526">12 - West of the Ashley Outside I-526</label>
-          <label class="ck"><input type="checkbox" name="area" value="13 - West of the Ashley beyond Rantowles Creek">13 - West of the Ashley beyond Rantowles Creek</label>
-          <label class="ck"><input type="checkbox" name="area" value="21 - James Island">21 - James Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="22 - Folly Beach to Battery Island">22 - Folly Beach to Battery Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="23 - Johns Island">23 - Johns Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="24 - Wadmalaw Island">24 - Wadmalaw Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="25 - Kiawah">25 - Kiawah</label>
-          <label class="ck"><input type="checkbox" name="area" value="26 - Edisto Island">26 - Edisto Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="27 - CLN - Edisto Beach">27 - CLN - Edisto Beach</label>
-          <label class="ck"><input type="checkbox" name="area" value="28 - CLN - Edisto Island">28 - CLN - Edisto Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="30 - Seabrook">30 - Seabrook</label>
-          <label class="ck"><input type="checkbox" name="area" value="31 - North Charleston Inside I-526">31 - North Charleston Inside I-526</label>
-          <label class="ck"><input type="checkbox" name="area" value="32 - N.Charleston, Summerville, Ladson, Outside I-526">32 - N.Charleston, Summerville, Ladson, Outside I-526</label>
-          <label class="ck"><input type="checkbox" name="area" value="41 - Mt Pleasant N of IOP Connector">41 - Mt Pleasant N of IOP Connector</label>
-          <label class="ck"><input type="checkbox" name="area" value="42 - Mt Pleasant S of IOP Connector">42 - Mt Pleasant S of IOP Connector</label>
-          <label class="ck"><input type="checkbox" name="area" value="43 - Sullivan&#39;s Island">43 - Sullivan&#39;s Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="44 - Isle of Palms">44 - Isle of Palms</label>
-          <label class="ck"><input type="checkbox" name="area" value="45 - Wild Dunes">45 - Wild Dunes</label>
-          <label class="ck"><input type="checkbox" name="area" value="46 - Dewees Island">46 - Dewees Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="47 - Awendaw/McClellanville">47 - Awendaw/McClellanville</label>
-          <label class="ck"><input type="checkbox" name="area" value="51 - Peninsula Charleston Inside of Crosstown">51 - Peninsula Charleston Inside of Crosstown</label>
-          <label class="ck"><input type="checkbox" name="area" value="52 - Peninsula Charleston Outside of Crosstown">52 - Peninsula Charleston Outside of Crosstown</label>
-          <label class="ck"><input type="checkbox" name="area" value="61 - N. Chas/Summerville/Ladson-Dor">61 - N. Chas/Summerville/Ladson-Dor</label>
-          <label class="ck"><input type="checkbox" name="area" value="62 - Summerville/Ladson/Ravenel to Hwy 165">62 - Summerville/Ladson/Ravenel to Hwy 165</label>
-          <label class="ck"><input type="checkbox" name="area" value="63 - Summerville/Ridgeville">63 - Summerville/Ridgeville</label>
-          <label class="ck"><input type="checkbox" name="area" value="64 - St. George, Harleyville, Reevesville, Dorchester">64 - St. George, Harleyville, Reevesville, Dorchester</label>
-          <label class="ck"><input type="checkbox" name="area" value="71 - Hanahan">71 - Hanahan</label>
-          <label class="ck"><input type="checkbox" name="area" value="72 - G.Cr/M. Cor. Hwy 52-Oakley-Cooper River">72 - G.Cr/M. Cor. Hwy 52-Oakley-Cooper River</label>
-          <label class="ck"><input type="checkbox" name="area" value="73 - G. Cr./M. Cor. Hwy 17A-Oakley-Hwy 52">73 - G. Cr./M. Cor. Hwy 17A-Oakley-Hwy 52</label>
-          <label class="ck"><input type="checkbox" name="area" value="74 - Summerville, Ladson, Berkeley Cty">74 - Summerville, Ladson, Berkeley Cty</label>
-          <label class="ck"><input type="checkbox" name="area" value="75 - Cross, St.Stephen, Bonneau, Rural Berkeley Cty">75 - Cross, St.Stephen, Bonneau, Rural Berkeley Cty</label>
-          <label class="ck"><input type="checkbox" name="area" value="76 - Moncks Corner Above Oakley Rd">76 - Moncks Corner Above Oakley Rd</label>
-          <label class="ck"><input type="checkbox" name="area" value="77 - Daniel Island">77 - Daniel Island</label>
-          <label class="ck"><input type="checkbox" name="area" value="78 - Wando/Cainhoy">78 - Wando/Cainhoy</label>
-          <label class="ck"><input type="checkbox" name="area" value="81 - Out of Area">81 - Out of Area</label>
-          <label class="ck"><input type="checkbox" name="area" value="82 - CLN - Colleton County">82 - CLN - Colleton County</label>
-          <label class="ck"><input type="checkbox" name="area" value="83 - ORG - Orangeburg County">83 - ORG - Orangeburg County</label>
-          <label class="ck"><input type="checkbox" name="area" value="84 - ORG - Lake Marion Area">84 - ORG - Lake Marion Area</label>
-          <label class="ck"><input type="checkbox" name="area" value="85 - CAL - Lake Marion">85 - CAL - Lake Marion</label>
-          <label class="ck"><input type="checkbox" name="area" value="87 - CLR - North of Summerton">87 - CLR - North of Summerton</label>
-          <label class="ck"><input type="checkbox" name="area" value="88 - CLR - Lake Marion Area">88 - CLR - Lake Marion Area</label>
-          <label class="ck"><input type="checkbox" name="area" value="95 - Barnwell">95 - Barnwell</label>
-          <label class="ck"><input type="checkbox" name="area" value="96 - Bamberg">96 - Bamberg</label>
-          <label class="ck"><input type="checkbox" name="area" value="97 - Allendale">97 - Allendale</label>
-          <label class="ck"><input type="checkbox" name="area" value="98 - Hampton">98 - Hampton</label>
-          <label class="ck"><input type="checkbox" name="area" value="99 - Jasper">99 - Jasper</label>
-          <label class="ck"><input type="checkbox" name="area" value="100 - Beaufort">100 - Beaufort</label>
+      <fieldset><legend data-i="hfco">County (pick any)</legend>
+        <div class="areas cty">
+          <label class="ck"><input type="checkbox" name="county" value="Charleston">Charleston</label>
+          <label class="ck"><input type="checkbox" name="county" value="Berkeley">Berkeley</label>
+          <label class="ck"><input type="checkbox" name="county" value="Dorchester">Dorchester</label>
+          <label class="ck"><input type="checkbox" name="county" value="Colleton">Colleton</label>
+          <label class="ck"><input type="checkbox" name="county" value="Georgetown">Georgetown</label>
+          <label class="ck"><input type="checkbox" name="county" value="Orangeburg">Orangeburg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Clarendon">Clarendon</label>
+          <label class="ck"><input type="checkbox" name="county" value="Calhoun">Calhoun</label>
+          <label class="ck"><input type="checkbox" name="county" value="Williamsburg">Williamsburg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Beaufort">Beaufort</label>
         </div>
+        <details><summary data-i="hfco2">Other South Carolina counties</summary><div class="areas cty">
+          <label class="ck"><input type="checkbox" name="county" value="Abbeville">Abbeville</label>
+          <label class="ck"><input type="checkbox" name="county" value="Aiken">Aiken</label>
+          <label class="ck"><input type="checkbox" name="county" value="Allendale">Allendale</label>
+          <label class="ck"><input type="checkbox" name="county" value="Anderson">Anderson</label>
+          <label class="ck"><input type="checkbox" name="county" value="Bamberg">Bamberg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Barnwell">Barnwell</label>
+          <label class="ck"><input type="checkbox" name="county" value="Cherokee">Cherokee</label>
+          <label class="ck"><input type="checkbox" name="county" value="Chester">Chester</label>
+          <label class="ck"><input type="checkbox" name="county" value="Chesterfield">Chesterfield</label>
+          <label class="ck"><input type="checkbox" name="county" value="Darlington">Darlington</label>
+          <label class="ck"><input type="checkbox" name="county" value="Dillon">Dillon</label>
+          <label class="ck"><input type="checkbox" name="county" value="Edgefield">Edgefield</label>
+          <label class="ck"><input type="checkbox" name="county" value="Fairfield">Fairfield</label>
+          <label class="ck"><input type="checkbox" name="county" value="Florence">Florence</label>
+          <label class="ck"><input type="checkbox" name="county" value="Greenville">Greenville</label>
+          <label class="ck"><input type="checkbox" name="county" value="Greenwood">Greenwood</label>
+          <label class="ck"><input type="checkbox" name="county" value="Hampton">Hampton</label>
+          <label class="ck"><input type="checkbox" name="county" value="Horry">Horry</label>
+          <label class="ck"><input type="checkbox" name="county" value="Jasper">Jasper</label>
+          <label class="ck"><input type="checkbox" name="county" value="Kershaw">Kershaw</label>
+          <label class="ck"><input type="checkbox" name="county" value="Lancaster">Lancaster</label>
+          <label class="ck"><input type="checkbox" name="county" value="Laurens">Laurens</label>
+          <label class="ck"><input type="checkbox" name="county" value="Lee">Lee</label>
+          <label class="ck"><input type="checkbox" name="county" value="Lexington">Lexington</label>
+          <label class="ck"><input type="checkbox" name="county" value="Marion">Marion</label>
+          <label class="ck"><input type="checkbox" name="county" value="Marlboro">Marlboro</label>
+          <label class="ck"><input type="checkbox" name="county" value="McCormick">McCormick</label>
+          <label class="ck"><input type="checkbox" name="county" value="Newberry">Newberry</label>
+          <label class="ck"><input type="checkbox" name="county" value="Oconee">Oconee</label>
+          <label class="ck"><input type="checkbox" name="county" value="Pickens">Pickens</label>
+          <label class="ck"><input type="checkbox" name="county" value="Richland">Richland</label>
+          <label class="ck"><input type="checkbox" name="county" value="Saluda">Saluda</label>
+          <label class="ck"><input type="checkbox" name="county" value="Spartanburg">Spartanburg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Sumter">Sumter</label>
+          <label class="ck"><input type="checkbox" name="county" value="Union">Union</label>
+          <label class="ck"><input type="checkbox" name="county" value="York">York</label>
+        </div></details>
       </fieldset>
-      <label><span data-i="hfcz">Cities, ZIP codes or subdivisions you like</span><input name="places"></label>
+      <div class="row3">
+        <label><span data-i="hfcy">City</span><input name="cityw" placeholder="Mount Pleasant, Summerville…"></label>
+        <label><span data-i="hfzc">Zip Code</span><input name="zipw" placeholder="29464, 29492…"></label>
+        <label><span data-i="hfsd">Subdivision</span><input name="subdiv"></label>
+      </div>
       <div class="row">
         <label><span data-i="hfp1">List price from ($)</span><input name="price_min" inputmode="numeric"></label>
         <label><span data-i="hfp2">List price up to ($)</span><input name="price_max" inputmode="numeric"></label>
