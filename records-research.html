@@ -51,7 +51,7 @@ a{color:var(--amber-deep)}
 .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep)}
 
 /* top bar */
-.top{border-bottom:1px solid var(--line)}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}html{scroll-padding-top:84px}@media(max-width:640px){.top nav{order:3;flex:1 0 100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:18px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.top nav::-webkit-scrollbar{display:none}.top .wrap{row-gap:6px!important;padding-block:8px!important}}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 .top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:.95rem}
 .top nav a{color:var(--ink);text-decoration:none}
@@ -166,6 +166,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
       <a href="/">Sunshine Realty home</a>
       <a href="#services">What I do</a>
       <a href="#rates">Rates</a>
+      <a href="/duke-st.html">Stay in Georgetown</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="phone callbtn" href="tel:+18432912704"><span class="calltxt">Call </span>843.291.2704</a>
