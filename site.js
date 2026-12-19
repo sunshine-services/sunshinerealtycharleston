@@ -42,7 +42,7 @@
     j2: 'С 2011 года они с Мэттом вместе ремонтируют собственные инвестиционные объекты, и здесь пригождаются её чувство дизайна, умение работать эффективно и экономно и талант к подготовке дома к показу. Сегодня она играет важную роль в Sunshine Realty и дарит клиентам фирмы много улыбок.',
     c0: 'Расскажите о ваших планах',
     c1: 'Напишите немного о том, что вы ищете, и Мэтт лично свяжется с вами.',
-    dph: 'Телефон', dof: 'Офис', dsv: 'Работаем', dsv2: 'Большой Чарльстон',
+    dph: 'Телефон', dof: 'Офис', dsv: 'Работаем', dsv2: 'Большой Чарльстон', dlic: 'Лицензия', dlic2: 'Южная Каролина', dref: 'Направим к агенту', dref2: 'В любом штате США и за рубежом', gin: 'Заезд', gout: 'Выезд', ggu: 'Количество гостей',
     fn: 'Имя', fp: 'Телефон', fe: 'Эл. почта', ft: 'Меня интересует', fm: 'Сообщение', fs: 'Отправить',
     o1: 'Покупка дома', o2: 'Продажа дома', o3: 'Международная покупка или продажа', o4: 'Инвестиционный объект или ремонт',
     o5: 'Исследование права собственности', o6: 'Другое', o7: 'Отдых в нашем доме в Джорджтауне',
@@ -175,6 +175,8 @@
     var s = document.getElementById('f-status'), b = document.getElementById('f-send');
     if (!form.checkValidity()) { s.textContent = t('st_missing'); return; }
     var data = new URLSearchParams(new FormData(form));
+    var stay = [].slice.call(form.querySelectorAll('[data-stay]')).filter(function (x) { return x.value; }).map(function (x) { return x.getAttribute('data-stay') + ': ' + x.value; });
+    if (stay.length) data.set('message', stay.join('\n') + '\n\n' + (data.get('message') || ''));
     data.append('site', 'realty');
     data.append('lang', lang);
     data.append('page', location.pathname);

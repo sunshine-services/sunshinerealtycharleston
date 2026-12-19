@@ -219,8 +219,8 @@ dialog.zoom button{position:absolute;top:8px;right:8px;width:44px;height:44px;bo
       <p data-i="d12">A longer stay, a group, a special request — write to us and we'll answer personally.</p>
       <dl>
         <div><dt data-i="dph">Phone</dt><dd><a class="phone" href="tel:+18432912704">843.291.2704</a></dd></div>
-        <div><dt data-i="dsv">Serving</dt><dd data-i="dsv2">Greater Charleston</dd></div>
-      </dl>
+        </dl>
+      <p><a class="btn" href="https://www.airbnb.com/rooms/38879875" target="_blank" rel="noopener" data-i="d3">Book on Airbnb</a></p>
     </div>
 
     <form id="msg" novalidate>
@@ -229,17 +229,12 @@ dialog.zoom button{position:absolute;top:8px;right:8px;width:44px;height:44px;bo
         <label for="f-phone"><span data-i="fp">Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
       </div>
       <label for="f-email"><span data-i="fe">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-topic"><span data-i="ft">I'm interested in</span>
-        <select id="f-topic" name="topic">
-          <option value="Buying a home" data-i="o1">Buying a home</option>
-          <option value="Selling a home" data-i="o2">Selling a home</option>
-          <option value="International purchase or sale" data-i="o3">International purchase or sale</option>
-          <option value="Investment or renovation property" data-i="o4">Investment or renovation property</option>
-          <option value="Forensic title research" data-i="o5">Forensic title research</option>
-          <option value="Staying at our Georgetown home" data-i="o7" selected>Staying at our Georgetown home</option>
-          <option value="Something else" data-i="o6">Something else</option>
-        </select>
-      </label>
+      <input type="hidden" name="topic" value="Staying at our Georgetown home">
+      <div class="row">
+        <label for="f-in"><span data-i="gin">Arrival</span><input id="f-in" type="date" data-stay="Arrival"></label>
+        <label for="f-out"><span data-i="gout">Departure</span><input id="f-out" type="date" data-stay="Departure"></label>
+      </div>
+      <label for="f-guests"><span data-i="ggu">Number of guests</span><input id="f-guests" type="number" min="1" max="9" inputmode="numeric" data-stay="Guests"></label>
       <label for="f-message"><span data-i="fm">Message</span><textarea id="f-message" name="message" required></textarea></label>
       <input class="hp" type="text" id="f-website" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="actions">
