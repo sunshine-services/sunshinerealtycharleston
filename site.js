@@ -41,7 +41,7 @@
     dph: 'Телефон', dof: 'Офис', dsv: 'Работаем', dsv2: 'Большой Чарльстон',
     fn: 'Имя', fp: 'Телефон', fe: 'Эл. почта', ft: 'Меня интересует', fm: 'Сообщение', fs: 'Отправить',
     o1: 'Покупка дома', o2: 'Продажа дома', o3: 'Международная покупка или продажа', o4: 'Инвестиционный объект или ремонт',
-    o5: 'Исследование права собственности', o6: 'Другое', o7: 'Отдых в нашем доме в Джорджтауне', o8: 'Доступ к порталу поиска домов',
+    o5: 'Исследование права собственности', o6: 'Другое', o7: 'Отдых в нашем доме в Джорджтауне',
     h_e: 'Ищите дома вместе с нами', h_t: 'Ваш собственный поиск домов прямо из MLS',
     h_p: 'Мы откроем вам личный портал поиска, подключённый к нашей местной базе MLS, — те же актуальные данные, с которыми работают агенты.',
     h_1: 'Смотрите дома из поисков, которые Мэтт настроит под ваши районы и бюджет, с актуальными ценами и статусом',
@@ -50,7 +50,20 @@
     h_4: 'Одним нажатием запросите показ или задайте Мэтту вопрос',
     h_q: 'Расскажите, где и что вы ищете. Мэтт лично откроет вам доступ и пришлёт приглашение.',
     h_b: 'Получить доступ к поиску', h_n: 'Бесплатно и без обязательств. Ваши данные остаются у нас.',
-    pm: 'Районы:\nЦена до:\nСпальни:\nКогда планируете переезд:', pp: 'Телефон (чтобы Мэтт мог написать вам)',
+    h_q: 'Заполните те же данные, которые Мэтт вносит в MLS. Он лично откроет вам доступ и пришлёт приглашение.',
+    hf0: 'Ваши данные', hfn: 'Имя', hfm: 'Отчество / второе имя', hfl: 'Фамилия',
+    hfa1: 'Имя второго контакта (супруг, партнёр)', hfa2: 'Фамилия второго контакта', hfo: 'Организация (если покупаете на компанию)',
+    hfe: 'Эл. почта', hfe2: 'Дополнительная эл. почта', hfcc: 'Код страны', hfmo: 'Мобильный (чтобы Мэтт мог вам написать)', hfho: 'Домашний телефон',
+    hfaddr: 'Нынешний домашний адрес (по желанию)', hfad1: 'Адрес', hfad2: 'Адрес, строка 2', hfci: 'Город', hfst: 'Штат', hfzip: 'Индекс',
+    hf1: 'Что вы ищете', hfpt: 'Тип недвижимости', hpt1: 'Дом (жилая)', hpt2: 'Многоквартирный дом', hpt3: 'Земля', hpt4: 'Аренда',
+    hfsub: 'Вид дома', hfar: 'Районы (районы MLS; можно несколько)', hfcz: 'Города, индексы или посёлки, которые вам нравятся',
+    hfp1: 'Цена от ($)', hfp2: 'Цена до ($)', hfbd: 'Спален, не меньше', hfbf: 'Полных ванных, не меньше', hfbh: 'Гостевых санузлов, не меньше',
+    hfsq: 'Площадь, кв. футов, не меньше', hfac: 'Участок, акров, не меньше', hfyb: 'Год постройки, от',
+    hfwh: 'Когда планируете переезд?', hw1: 'В ближайшие 3 месяца', hw2: 'Через 3–6 месяцев', hw3: 'Через 6–12 месяцев', hw4: 'Пока просто смотрю',
+    hfnt: 'Что ещё Мэтту стоит знать', hfag: 'Пожалуйста, добавьте меня в контакты и пришлите приглашение на портал поиска домов.',
+    hfs: 'Запросить доступ к поиску',
+    hs_missing: 'Пожалуйста, укажите имя, фамилию, эл. почту и мобильный телефон и отметьте согласие внизу.',
+    hs_ok: 'Спасибо! Мэтт получил ваш запрос и скоро пришлёт приглашение.',
     // Duke St page
     d0: 'Отдых в Джорджтауне', d1: 'Исторический Джорджтаун',
     d2: 'Наш отреставрированный кирпичный дом начала XX века в историческом районе Джорджтауна (Южная Каролина) — для тех, кто хочет настоящего прибрежного Юга без толп.',
@@ -72,17 +85,18 @@
     g7: 'Вид с угла',
     g8: 'Двор',
     // form status
-    st_missing: 'Пожалуйста, укажите имя, правильный адрес эл. почты и сообщение (а для доступа к поиску домов — телефон).',
+    st_missing: 'Пожалуйста, укажите имя, правильный адрес эл. почты и сообщение.',
     st_sending: 'Отправка…',
     st_ok: 'Спасибо! Мы получили ваше сообщение и скоро ответим. Копия подтверждения отправлена вам на почту.',
     st_err: 'К сожалению, сообщение не отправилось. Позвоните, пожалуйста: 843.291.2704.'
   };
   var EN_STATUS = {
-    st_missing: 'Please add your name, a valid email and a message (and your phone for home-search access).',
+    st_missing: 'Please add your name, a valid email and a message.',
     st_sending: 'Sending…',
     st_ok: 'Thank you. We received your message, and a confirmation is on its way to your inbox.',
     st_err: 'Sorry, that didn\'t go through. Please call 843.291.2704.',
-    pm: 'Areas:\nPrice up to:\nBedrooms:\nWhen are you planning to move:', pp: 'Phone (so Matt can text you)'
+    hs_missing: 'Please add your first and last name, email and mobile, and tick the box at the bottom.',
+    hs_ok: 'Thank you. Matt has your request and will send your invitation soon.'
   };
 
   var nodes = document.querySelectorAll('[data-i]');
@@ -109,25 +123,49 @@
 
   function t(k) { return lang === 'ru' ? RU[k] : EN_STATUS[k]; }
 
-  var form = document.getElementById('msg');
-  // Home-search portal request: pick the topic, ask for a phone number, and give a short template for the message.
-  var topic = document.getElementById('f-topic'), phone = document.getElementById('f-phone'), msgBox = document.getElementById('f-message');
-  function portalMode() {
-    if (!topic || !phone) return;
-    var on = topic.value === 'Home-search portal access';
-    phone.required = on;
-    var lab = phone.parentNode.querySelector('span');
-    if (lab) lab.textContent = on ? t('pp') : (lang === 'ru' ? RU.fp : EN.fp);
-    if (on && msgBox && !msgBox.value.trim()) msgBox.value = t('pm');
-  }
-  if (topic) topic.addEventListener('change', portalMode);
-  var go = document.getElementById('hs-go');
-  if (go) go.addEventListener('click', function (e) {
+  // Home-search request: the same fields as Flexmls "Add Contact" and the Residential search template, sent as a ready-to-enter block.
+  var hsf = document.getElementById('hsf');
+  if (hsf) hsf.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (topic) { topic.value = 'Home-search portal access'; portalMode(); }
-    var c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(function () { var n = document.getElementById('f-name'); if (n) n.focus({ preventScroll: true }); }, 600);
+    var s = document.getElementById('hs-status'), b = hsf.querySelector('button[type=submit]');
+    if (!hsf.checkValidity()) { s.textContent = t('hs_missing'); return; }
+    var f = new FormData(hsf), v = function (k) { return (f.get(k) || '').toString().trim(); };
+    var areas = f.getAll('area');
+    var full = [v('first'), v('middle'), v('last')].filter(Boolean).join(' ');
+    var L = [
+      'NEW MLS CONTACT REQUEST (website) - enter in Flexmls > Contact Management > Add Contact',
+      '', '[Add Contact]',
+      'First Name: ' + v('first'), 'Middle Name: ' + v('middle'), 'Last Name: ' + v('last'),
+      'Additional Contact: ' + [v('add_first'), v('add_last')].filter(Boolean).join(' '),
+      'Organization: ' + v('org'),
+      'Email: ' + v('email'), 'Additional Email: ' + v('email2'),
+      'Country Code: ' + v('cc'), 'Mobile: ' + v('mobile'), 'Home: ' + v('home_phone'),
+      'Home Address: ' + v('addr1'), 'Address 2: ' + v('addr2'), 'City: ' + v('city'), 'ST: ' + v('st'), 'ZIP: ' + v('zip'),
+      'Create a Portal Account for this Contact: YES (client asked for the invitation)',
+      '', '[Saved search - Quick Search template]',
+      'Template: ' + v('ptype'), 'Status: Active', 'Sub-Type: ' + (v('subtype') || 'Any'),
+      'Area: ' + (areas.length ? areas.join('; ') : 'Any'),
+      'City / Zip / Subdivision: ' + v('places'),
+      'List Price: ' + (v('price_min') || '-') + ' to ' + (v('price_max') || '-'),
+      'Total Beds (min): ' + (v('beds') || 'Any'), 'Total Baths - Full (min): ' + (v('baths') || 'Any'), 'Total Baths - Half (min): ' + (v('halfbaths') || 'Any'),
+      'Total Apx SqFt (min): ' + v('sqft'), 'Acreage (min): ' + v('acres'), 'Year Built (from): ' + v('year'),
+      '', 'Timeline: ' + v('timeline'), 'Notes: ' + v('notes'), 'Form language: ' + lang
+    ];
+    var data = new URLSearchParams();
+    data.append('name', full); data.append('email', v('email')); data.append('phone', v('cc').replace(/.*\((\+\d+)\).*/, '$1') + ' ' + v('mobile'));
+    data.append('topic', 'Home-search portal access'); data.append('message', L.join('\n'));
+    data.append('botcheck', v('botcheck')); data.append('site', 'realty'); data.append('lang', lang); data.append('page', location.pathname + '#search');
+    b.disabled = true; s.textContent = t('st_sending');
+    fetch(FORM_URL, { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) { hsf.reset(); s.textContent = t('hs_ok'); } else { s.textContent = t('st_err'); } })
+      .catch(function () { s.textContent = t('st_err'); })
+      .finally(function () { b.disabled = false; });
   });
+  var go = document.getElementById('hs-go');
+  if (go) go.addEventListener('click', function (e) { e.preventDefault(); hsf.scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { var n = hsf.querySelector('input[name=first]'); if (n) n.focus({ preventScroll: true }); }, 600); });
+
+  var form = document.getElementById('msg');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var s = document.getElementById('f-status'), b = document.getElementById('f-send');

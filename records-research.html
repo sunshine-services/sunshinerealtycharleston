@@ -52,6 +52,8 @@ a{color:var(--amber-deep)}
 
 /* top bar */
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}html{scroll-padding-top:84px}@media(max-width:640px){.top nav{order:3;flex:1 0 100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:18px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.top nav::-webkit-scrollbar{display:none}.top .wrap{row-gap:6px!important;padding-block:8px!important}}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--amber-deep);margin-right:auto;flex:none}.brand svg{width:40px;height:auto;display:block}.brand span{font:400 1.55rem/1 Allura,'Brush Script MT',cursive;color:var(--amber);white-space:nowrap}
+@media(min-width:641px) and (max-width:1440px){.top nav{gap:14px!important;font-size:.9rem!important}.top .wrap{gap:12px!important}}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 .top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:.95rem}
 .top nav a{color:var(--ink);text-decoration:none}
@@ -162,6 +164,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 <body>
 <header class="top">
   <div class="wrap">
+    <a class="brand" href="/" aria-label="Sunshine Realty home"><svg viewBox="70 15 395 175" aria-hidden="true"><path d="M150 155 A70 70 0 1 1 228 102" fill="none" stroke="var(--amber)" stroke-width="15"/><polyline points="168,178 290,88 450,180" fill="none" stroke="var(--gold)" stroke-width="15" stroke-linejoin="miter"/><g fill="var(--gold)"><rect x="270" y="128" width="17" height="17"/><rect x="291" y="128" width="17" height="17"/><rect x="270" y="149" width="17" height="17"/><rect x="291" y="149" width="17" height="17"/></g></svg><span>Sunshine Realty</span></a>
     <nav aria-label="Sections">
       <a href="/#services">How we help</a>
       <a href="/#search">Home search</a>

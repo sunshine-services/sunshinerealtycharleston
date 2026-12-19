@@ -52,6 +52,8 @@ a{color:var(--amber-deep)}
 
 /* top bar */
 .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}html{scroll-padding-top:84px}@media(max-width:640px){.top nav{order:3;flex:1 0 100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:18px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.top nav::-webkit-scrollbar{display:none}.top .wrap{row-gap:6px!important;padding-block:8px!important}}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--amber-deep);margin-right:auto;flex:none}.brand svg{width:40px;height:auto;display:block}.brand span{font:400 1.55rem/1 Allura,'Brush Script MT',cursive;color:var(--amber);white-space:nowrap}
+@media(min-width:641px) and (max-width:1440px){.top nav{gap:14px!important;font-size:.9rem!important}.top .wrap{gap:12px!important}}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 .top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:.95rem}
 .top nav a{color:var(--ink);text-decoration:none}
@@ -97,6 +99,12 @@ html:lang(ru) .smile{font-family:"Marck Script",cursive;font-size:2rem}
 .indep{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--amber-deep)}
 .values p{font-size:1.1rem;max-width:none}
 
+.hsform{display:block!important;margin-top:28px}.hsform form{max-width:900px}.hsform h3{margin:6px 0 0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:12px;margin:0}legend{font-size:.9rem;font-weight:600;padding:0 6px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px;max-height:260px;overflow:auto;padding-right:6px}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem}label.ck input{margin-top:.25em}label.agree{font-weight:600}
+@media(max-width:760px){.row3{grid-template-columns:minmax(0,1fr)}}
 .hs{background:linear-gradient(135deg,#fff8e8,#fdf1d6);}.hs .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
 .hs ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.hs .note{font-size:.9rem;opacity:.8;margin-top:12px}
 @media(max-width:760px){.hs .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -152,6 +160,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 <body>
 <header class="top">
   <div class="wrap">
+    <a class="brand" href="/" aria-label="Sunshine Realty home"><svg viewBox="70 15 395 175" aria-hidden="true"><path d="M150 155 A70 70 0 1 1 228 102" fill="none" stroke="var(--amber)" stroke-width="15"/><polyline points="168,178 290,88 450,180" fill="none" stroke="var(--gold)" stroke-width="15" stroke-linejoin="miter"/><g fill="var(--gold)"><rect x="270" y="128" width="17" height="17"/><rect x="291" y="128" width="17" height="17"/><rect x="270" y="149" width="17" height="17"/><rect x="291" y="149" width="17" height="17"/></g></svg><span>Sunshine Realty</span></a>
     <nav aria-label="Sections">
       <a href="#services" data-i="n1">How we help</a>
       <a href="#search" data-i="n6">Home search</a>
@@ -259,10 +268,116 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
       </ul>
     </div>
     <div>
-      <p data-i="h_q">Tell us where and what you're looking for. Matt sets up your access personally and sends your invitation.</p>
-      <a class="btn" href="#contact" id="hs-go" data-i="h_b">Get my home-search access</a>
+      <p data-i="h_q">Fill in the same details Matt enters in the MLS. He sets up your access personally and sends your invitation.</p>
+      <a class="btn" href="#hsf" id="hs-go" data-i="h_b">Get my home-search access</a>
       <p class="note" data-i="h_n">Free, with no obligation. Your details stay with us.</p>
     </div>
+  </div>
+  <div class="wrap hsform">
+    <form id="hsf" novalidate>
+      <h3 data-i="hf0">Your details</h3>
+      <div class="row3">
+        <label><span data-i="hfn">First name</span><input name="first" autocomplete="given-name" required></label>
+        <label><span data-i="hfm">Middle name</span><input name="middle" autocomplete="additional-name"></label>
+        <label><span data-i="hfl">Last name</span><input name="last" autocomplete="family-name" required></label>
+      </div>
+      <div class="row">
+        <label><span data-i="hfa1">Additional contact first name (spouse, partner)</span><input name="add_first"></label>
+        <label><span data-i="hfa2">Additional contact last name</span><input name="add_last"></label>
+      </div>
+      <label><span data-i="hfo">Organization (if buying for a company)</span><input name="org" autocomplete="organization"></label>
+      <div class="row">
+        <label><span data-i="hfe">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i="hfe2">Additional email</span><input name="email2" type="email"></label>
+      </div>
+      <div class="row3">
+        <label><span data-i="hfcc">Country code</span><select name="cc"><option>United States (+1)</option><option>Canada (+1)</option><option>Russia (+7)</option><option>Kazakhstan (+7)</option><option>Ukraine (+380)</option><option>Belarus (+375)</option><option>Germany (+49)</option><option>United Kingdom (+44)</option><option>Other</option></select></label>
+        <label><span data-i="hfmo">Mobile (so Matt can text you)</span><input name="mobile" type="tel" autocomplete="tel" required></label>
+        <label><span data-i="hfho">Home phone</span><input name="home_phone" type="tel"></label>
+      </div>
+      <fieldset><legend data-i="hfaddr">Current home address (optional)</legend>
+        <label><span data-i="hfad1">Address</span><input name="addr1" autocomplete="address-line1"></label>
+        <label><span data-i="hfad2">Address 2</span><input name="addr2" autocomplete="address-line2"></label>
+        <div class="row3"><label><span data-i="hfci">City</span><input name="city" autocomplete="address-level2"></label><label><span data-i="hfst">State</span><input name="st" autocomplete="address-level1" maxlength="20"></label><label><span data-i="hfzip">ZIP</span><input name="zip" autocomplete="postal-code" maxlength="12"></label></div>
+      </fieldset>
+      <h3 data-i="hf1">What you're looking for</h3>
+      <div class="row">
+        <label><span data-i="hfpt">Property type</span><select name="ptype"><option value="1 - Residential" data-i="hpt1">Home (Residential)</option><option value="2 - Multi-Family" data-i="hpt2">Multi-family</option><option value="3 - Vacant Land" data-i="hpt3">Land (Vacant Land)</option><option value="4 - Rental" data-i="hpt4">Rental</option></select></label>
+        <label><span data-i="hfsub">Kind of home</span><select name="subtype"><option value="">Any</option><option>Single Family Detached</option><option>Single Family Attached</option><option>Mfg/Mobile Home</option><option>Fractional Ownership</option><option>Other</option></select></label>
+      </div>
+      <fieldset><legend data-i="hfar">Areas (MLS areas; pick any)</legend>
+        <div class="areas">
+          <label class="ck"><input type="checkbox" name="area" value="11 - West of the Ashley Inside I-526">11 - West of the Ashley Inside I-526</label>
+          <label class="ck"><input type="checkbox" name="area" value="12 - West of the Ashley Outside I-526">12 - West of the Ashley Outside I-526</label>
+          <label class="ck"><input type="checkbox" name="area" value="13 - West of the Ashley beyond Rantowles Creek">13 - West of the Ashley beyond Rantowles Creek</label>
+          <label class="ck"><input type="checkbox" name="area" value="21 - James Island">21 - James Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="22 - Folly Beach to Battery Island">22 - Folly Beach to Battery Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="23 - Johns Island">23 - Johns Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="24 - Wadmalaw Island">24 - Wadmalaw Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="25 - Kiawah">25 - Kiawah</label>
+          <label class="ck"><input type="checkbox" name="area" value="26 - Edisto Island">26 - Edisto Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="27 - CLN - Edisto Beach">27 - CLN - Edisto Beach</label>
+          <label class="ck"><input type="checkbox" name="area" value="28 - CLN - Edisto Island">28 - CLN - Edisto Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="30 - Seabrook">30 - Seabrook</label>
+          <label class="ck"><input type="checkbox" name="area" value="31 - North Charleston Inside I-526">31 - North Charleston Inside I-526</label>
+          <label class="ck"><input type="checkbox" name="area" value="32 - N.Charleston, Summerville, Ladson, Outside I-526">32 - N.Charleston, Summerville, Ladson, Outside I-526</label>
+          <label class="ck"><input type="checkbox" name="area" value="41 - Mt Pleasant N of IOP Connector">41 - Mt Pleasant N of IOP Connector</label>
+          <label class="ck"><input type="checkbox" name="area" value="42 - Mt Pleasant S of IOP Connector">42 - Mt Pleasant S of IOP Connector</label>
+          <label class="ck"><input type="checkbox" name="area" value="43 - Sullivan&#39;s Island">43 - Sullivan&#39;s Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="44 - Isle of Palms">44 - Isle of Palms</label>
+          <label class="ck"><input type="checkbox" name="area" value="45 - Wild Dunes">45 - Wild Dunes</label>
+          <label class="ck"><input type="checkbox" name="area" value="46 - Dewees Island">46 - Dewees Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="47 - Awendaw/McClellanville">47 - Awendaw/McClellanville</label>
+          <label class="ck"><input type="checkbox" name="area" value="51 - Peninsula Charleston Inside of Crosstown">51 - Peninsula Charleston Inside of Crosstown</label>
+          <label class="ck"><input type="checkbox" name="area" value="52 - Peninsula Charleston Outside of Crosstown">52 - Peninsula Charleston Outside of Crosstown</label>
+          <label class="ck"><input type="checkbox" name="area" value="61 - N. Chas/Summerville/Ladson-Dor">61 - N. Chas/Summerville/Ladson-Dor</label>
+          <label class="ck"><input type="checkbox" name="area" value="62 - Summerville/Ladson/Ravenel to Hwy 165">62 - Summerville/Ladson/Ravenel to Hwy 165</label>
+          <label class="ck"><input type="checkbox" name="area" value="63 - Summerville/Ridgeville">63 - Summerville/Ridgeville</label>
+          <label class="ck"><input type="checkbox" name="area" value="64 - St. George, Harleyville, Reevesville, Dorchester">64 - St. George, Harleyville, Reevesville, Dorchester</label>
+          <label class="ck"><input type="checkbox" name="area" value="71 - Hanahan">71 - Hanahan</label>
+          <label class="ck"><input type="checkbox" name="area" value="72 - G.Cr/M. Cor. Hwy 52-Oakley-Cooper River">72 - G.Cr/M. Cor. Hwy 52-Oakley-Cooper River</label>
+          <label class="ck"><input type="checkbox" name="area" value="73 - G. Cr./M. Cor. Hwy 17A-Oakley-Hwy 52">73 - G. Cr./M. Cor. Hwy 17A-Oakley-Hwy 52</label>
+          <label class="ck"><input type="checkbox" name="area" value="74 - Summerville, Ladson, Berkeley Cty">74 - Summerville, Ladson, Berkeley Cty</label>
+          <label class="ck"><input type="checkbox" name="area" value="75 - Cross, St.Stephen, Bonneau, Rural Berkeley Cty">75 - Cross, St.Stephen, Bonneau, Rural Berkeley Cty</label>
+          <label class="ck"><input type="checkbox" name="area" value="76 - Moncks Corner Above Oakley Rd">76 - Moncks Corner Above Oakley Rd</label>
+          <label class="ck"><input type="checkbox" name="area" value="77 - Daniel Island">77 - Daniel Island</label>
+          <label class="ck"><input type="checkbox" name="area" value="78 - Wando/Cainhoy">78 - Wando/Cainhoy</label>
+          <label class="ck"><input type="checkbox" name="area" value="81 - Out of Area">81 - Out of Area</label>
+          <label class="ck"><input type="checkbox" name="area" value="82 - CLN - Colleton County">82 - CLN - Colleton County</label>
+          <label class="ck"><input type="checkbox" name="area" value="83 - ORG - Orangeburg County">83 - ORG - Orangeburg County</label>
+          <label class="ck"><input type="checkbox" name="area" value="84 - ORG - Lake Marion Area">84 - ORG - Lake Marion Area</label>
+          <label class="ck"><input type="checkbox" name="area" value="85 - CAL - Lake Marion">85 - CAL - Lake Marion</label>
+          <label class="ck"><input type="checkbox" name="area" value="87 - CLR - North of Summerton">87 - CLR - North of Summerton</label>
+          <label class="ck"><input type="checkbox" name="area" value="88 - CLR - Lake Marion Area">88 - CLR - Lake Marion Area</label>
+          <label class="ck"><input type="checkbox" name="area" value="95 - Barnwell">95 - Barnwell</label>
+          <label class="ck"><input type="checkbox" name="area" value="96 - Bamberg">96 - Bamberg</label>
+          <label class="ck"><input type="checkbox" name="area" value="97 - Allendale">97 - Allendale</label>
+          <label class="ck"><input type="checkbox" name="area" value="98 - Hampton">98 - Hampton</label>
+          <label class="ck"><input type="checkbox" name="area" value="99 - Jasper">99 - Jasper</label>
+          <label class="ck"><input type="checkbox" name="area" value="100 - Beaufort">100 - Beaufort</label>
+        </div>
+      </fieldset>
+      <label><span data-i="hfcz">Cities, ZIP codes or subdivisions you like</span><input name="places"></label>
+      <div class="row">
+        <label><span data-i="hfp1">List price from ($)</span><input name="price_min" inputmode="numeric"></label>
+        <label><span data-i="hfp2">List price up to ($)</span><input name="price_max" inputmode="numeric"></label>
+      </div>
+      <div class="row3">
+        <label><span data-i="hfbd">Total beds, at least</span><select name="beds"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label><span data-i="hfbf">Full baths, at least</span><select name="baths"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label><span data-i="hfbh">Half baths, at least</span><select name="halfbaths"><option value="">Any</option><option>1</option><option>2</option></select></label>
+      </div>
+      <div class="row3">
+        <label><span data-i="hfsq">Total approx. sq ft, at least</span><input name="sqft" inputmode="numeric"></label>
+        <label><span data-i="hfac">Acreage, at least</span><input name="acres" inputmode="decimal"></label>
+        <label><span data-i="hfyb">Year built, from</span><input name="year" inputmode="numeric" maxlength="4"></label>
+      </div>
+      <label><span data-i="hfwh">When are you planning to move?</span><select name="timeline"><option value="">—</option><option data-i="hw1">Within 3 months</option><option data-i="hw2">3 to 6 months</option><option data-i="hw3">6 to 12 months</option><option data-i="hw4">Just looking</option></select></label>
+      <label><span data-i="hfnt">Anything else Matt should know</span><textarea name="notes" placeholder=""></textarea></label>
+      <label class="ck agree"><input type="checkbox" name="agree" required><span data-i="hfag">Please add me as a contact and send my invitation to the home-search portal.</span></label>
+      <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="actions"><button class="btn" type="submit" data-i="hfs">Request my home-search access</button><span class="status" id="hs-status" role="status"></span></div>
+    </form>
   </div>
 </section>
 <section id="about" class="people">
@@ -328,7 +443,6 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
           <option value="Investment or renovation property" data-i="o4">Investment or renovation property</option>
           <option value="Forensic title research" data-i="o5">Forensic title research</option>
           <option value="Staying at our Georgetown home" data-i="o7">Staying at our Georgetown home</option>
-          <option value="Home-search portal access" data-i="o8">Home-search portal access</option>
           <option value="Something else" data-i="o6">Something else</option>
         </select>
       </label>
