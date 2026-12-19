@@ -57,7 +57,8 @@ a{color:var(--amber-deep)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 .top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:.95rem}
 .top nav a{color:var(--ink);text-decoration:none}
-.top nav a:hover,.top nav a[aria-current]{color:var(--amber-deep)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{font:inherit;font-size:.82rem;font-weight:600;border:0;background:none;color:var(--ink-soft);padding:.35rem .7rem;cursor:pointer;min-height:36px}.lang button[aria-pressed="true"]{background:var(--amber);color:#1d1408}
+.top nav a:hover{color:var(--amber-deep)}
 a.phone{color:inherit;text-decoration:none}
 a.phone:hover{color:var(--amber-deep)}
 .phone{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -166,14 +167,15 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
   <div class="wrap">
     <a class="brand" href="/" aria-label="Sunshine Realty home"><svg viewBox="70 15 395 175" aria-hidden="true"><path d="M150 155 A70 70 0 1 1 228 102" fill="none" stroke="var(--amber)" stroke-width="15"/><polyline points="168,178 290,88 450,180" fill="none" stroke="var(--gold)" stroke-width="15" stroke-linejoin="miter"/><g fill="var(--gold)"><rect x="270" y="128" width="17" height="17"/><rect x="291" y="128" width="17" height="17"/><rect x="270" y="149" width="17" height="17"/><rect x="291" y="149" width="17" height="17"/></g></svg><span>Sunshine Realty</span></a>
     <nav aria-label="Sections">
-      <a href="/#services">How we help</a>
-      <a href="/#search">Home search</a>
-      <a href="/#about">About us</a>
-      <a href="/records-research.html" aria-current="page">Records research</a>
-      <a href="/duke-st.html">Stay in Georgetown</a>
-      <a href="#contact">Contact</a>
+      <a href="/#services" data-i="n1">How we help</a>
+      <a href="/#search" data-i="n6">Home search</a>
+      <a href="/#about" data-i="n2">About us</a>
+      <a href="/records-research.html" data-i="n3">Records research</a>
+      <a href="/duke-st.html" data-i="n5">Stay in Georgetown</a>
+      <a href="#contact" data-i="n4">Contact</a>
     </nav>
-    <a class="phone callbtn" href="tel:+18432912704"><span class="calltxt">Call </span>843.291.2704</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">РУС</button></div>
+    <a class="phone callbtn" href="tel:+18432912704"><span class="calltxt" data-i="call">Call </span>843.291.2704</a>
   </div>
 </header>
 
@@ -315,6 +317,14 @@ document.getElementById('msg').addEventListener('submit', function (e) {
     .catch(function () { s.textContent = 'Sorry, that didn\'t go through. Please call 843.291.2704.'; })
     .finally(function () { b.disabled = false; });
 });
+</script>
+<script>
+/* Same top menu as the rest of the site: language toggle for the menu (this page's text is in English). */
+(function(){var RU={n1:'Чем мы помогаем',n6:'Поиск домов',n2:'О нас',n3:'Поиск по архивам',n5:'Отдых в Джорджтауне',n4:'Контакты',call:'Звонок '},EN={};
+var ns=document.querySelectorAll('.top [data-i]');ns.forEach(function(n){EN[n.dataset.i]=n.innerHTML;});
+function set(l){ns.forEach(function(n){var v=l==='ru'?RU[n.dataset.i]:EN[n.dataset.i];if(v!=null)n.innerHTML=v;});document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l));});try{localStorage.setItem('sr-lang',l);}catch(e){}}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+var sv=null;try{sv=localStorage.getItem('sr-lang');}catch(e){}if(sv==='ru')set('ru');})();
 </script>
 </body>
 </html>
