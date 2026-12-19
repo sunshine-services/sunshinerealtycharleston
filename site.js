@@ -1,11 +1,15 @@
 /* Sunshine Realty — language toggle (EN/RU) and contact form. Shared by every page. */
 (function () {
+  // Old one-page links (/#contact etc.) now go to their own pages.
+  var OLD = { '#services': '/services.html', '#search': '/home-search.html', '#about': '/about.html', '#contact': '/contact.html', '#hsf': '/home-search.html#hsf' };
+  if ((location.pathname === '/' || location.pathname === '/index.html') && OLD[location.hash]) { location.replace(OLD[location.hash]); return; }
   // Google Apps Script web app that delivers the message, sends the auto-reply, copies Gmail and texts Matt.
   var FORM_URL = 'https://script.google.com/macros/s/AKfycbwZ7ucaD4Xn64LQfxrj3tuMoM6WNJD6VsVWIiXQ70zXOThKeSREfRyUdkcLeKzKsKgZ/exec';
 
   var RU = {
     // navigation and shared
     n1: 'Чем мы помогаем', n2: 'О нас', n3: 'Поиск по архивам', n4: 'Контакты', n5: 'Отдых в Джорджтауне', n6: 'Поиск домов',
+    e1: 'Чем мы помогаем', e1p: 'Покупка и продажа, иностранные клиенты, инвестиции и исследование права собственности.', e2: 'Поиск домов', e2p: 'Личный портал поиска домов в MLS, который настроит Мэтт.', e3: 'О нас', e3p: 'Мэтт и Юлия: небольшая фирма — сознательно.', e4: 'Поиск по архивам', e4p: 'Сделки, планы участков, наследственные дела и история семьи.', e5: 'Отдых в Джорджтауне', e5p: 'Наш отреставрированный исторический дом в двух шагах от набережной.', e6: 'Контакты', e6p: 'Расскажите о ваших планах — Мэтт ответит лично.',
     call: 'Звонок ', orcall: 'или звоните',
     fb: 'Мэтт Йингер, ответственный брокер', sis: 'Наша вторая компания:', eho: 'Равные возможности в жилищной сфере',
     // home page

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home search — Sunshine Realty Charleston</title>
+<meta name="description" content="Sunshine Realty is an independent, broker-owned real estate firm serving buyers, sellers and investors throughout Greater Charleston, SC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunshinerealtycharleston.com/home-search.html">
+<meta property="og:title" content="Home search — Sunshine Realty Charleston">
+<meta property="og:description" content="Independent, broker-owned real estate serving buyers, sellers and investors throughout Greater Charleston.">
+<meta property="og:image" content="https://sunshinerealtycharleston.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 40 A16 16 0 1 1 36 22' fill='none' stroke='%23e8951c' stroke-width='6'/%3E%3Cpolyline points='16,46 34,30 56,46' fill='none' stroke='%23f6c86a' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Marck+Script&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: a sunrise band up top (logo + promise), then a light, airy single column of sections; amber leads, sky and coral only as small accents. */
+:root{
+  --paper:#fffdf9;
+  --paper-2:#fdf3e2;
+  --ink:#1d2733;
+  --ink-soft:#4d5867;
+  --line:#ecdcc3;
+  --amber:#e8951c;
+  --amber-deep:#b86e06;
+  --gold:#f6c86a;
+  --sky:#7fbfe0;
+  --coral:#d9584a;
+  --field:#ffffff;
+  --font-script:"Allura","Brush Script MT",cursive;
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --font-body:"Figtree","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121922;--paper-2:#1a2330;--ink:#f3ede4;--ink-soft:#b7bfca;--line:#2c3746;
+  --amber:#f2a93a;--amber-deep:#f6c06b;--gold:#f8d68f;--sky:#8fcbe8;--coral:#ec7a6c;--field:#18212d;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121922;--paper-2:#1a2330;--ink:#f3ede4;--ink-soft:#b7bfca;--line:#2c3746;
+  --amber:#f2a93a;--amber-deep:#f6c06b;--gold:#f8d68f;--sky:#8fcbe8;--coral:#ec7a6c;--field:#18212d;color-scheme:dark}
+
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:1.05rem;line-height:1.65}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--amber-deep)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep)}
+
+/* top bar */
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}html{scroll-padding-top:84px}@media(max-width:640px){.top nav{order:3;flex:1 0 100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:18px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.top nav::-webkit-scrollbar{display:none}.top .wrap{row-gap:6px!important;padding-block:8px!important}}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--amber-deep);margin-right:auto;flex:none}.brand svg{width:40px;height:auto;display:block}.brand span{font:400 1.55rem/1 Allura,'Brush Script MT',cursive;color:var(--amber);white-space:nowrap}
+@media(min-width:641px) and (max-width:1440px){.top nav{gap:14px!important;font-size:.9rem!important}.top .wrap{gap:12px!important}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.top nav a{color:var(--ink);text-decoration:none}
+.top nav a:hover{color:var(--amber-deep)}
+a.phone{color:inherit;text-decoration:none}
+a.phone:hover{color:var(--amber-deep)}
+.phone{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+.calltxt{display:none}
+@media (max-width:760px){
+  .top .callbtn{display:inline-flex;align-items:center;gap:.35em;background:var(--amber);color:#1d1408;padding:.55rem 1.1rem;border-radius:999px;font-size:.95rem}
+  .top .callbtn:hover{background:var(--gold);color:#1d1408}
+  .top .callbtn .calltxt{display:inline}
+  .top .callbtn::before{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:.82rem;font-weight:600;border:0;background:none;color:var(--ink-soft);padding:.35rem .7rem;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--amber);color:#1d1408}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--paper-2),var(--paper));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 64px}
+.logo{width:100%;max-width:30rem;height:auto;display:block}
+.logo .arc{stroke-dasharray:420;stroke-dashoffset:0;animation:rise 1.6s ease-out both}
+@keyframes rise{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.logo .arc{animation:none}}
+.promise{display:grid;gap:18px}
+.promise h1{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700}
+.promise h1 em{font-style:normal;color:var(--amber-deep)}
+html:lang(ru) .smile{font-family:"Marck Script",cursive;font-size:2rem}
+.smile{font-family:var(--font-script);font-size:2.3rem;color:var(--coral);line-height:1}
+.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--amber);color:#1d1408;font-weight:600;padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--gold)}
+.call{font-size:.95rem;color:var(--ink-soft)}
+.call b{color:var(--ink)}
+
+/* values strip */
+.values{border-block:1px solid var(--line)}
+.values{background:var(--paper-2)}
+.values .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.indep{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--amber-deep)}
+.values p{font-size:1.1rem;max-width:none}
+
+.hsform{display:block!important;margin-top:28px}.hsform form{max-width:900px}.hsform h3{margin:6px 0 0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:12px;margin:0}legend{font-size:.9rem;font-weight:600;padding:0 6px}
+.areas.cty{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:none}details summary{cursor:pointer;font-size:.9rem;margin:4px 0}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 14px;max-height:260px;overflow:auto;padding-right:6px}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem}label.ck input{margin-top:.25em}label.agree{font-weight:600}
+@media(max-width:760px){.row3{grid-template-columns:minmax(0,1fr)}}
+.hs{background:linear-gradient(135deg,#fff8e8,#fdf1d6);}.hs .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hs ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.hs .note{font-size:.9rem;opacity:.8;margin-top:12px}
+@media(max-width:760px){.hs .wrap{grid-template-columns:minmax(0,1fr)}}
+.explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.explore a{display:block;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--paper);text-decoration:none;color:var(--ink)}.explore a:hover{border-color:var(--amber)}.explore b{display:block;font-size:1.1rem;margin-bottom:4px}.explore span{color:var(--ink-soft);font-size:.95rem}
+@media(max-width:760px){.explore{grid-template-columns:minmax(0,1fr)}}
+section{padding-block:64px}
+.head{display:grid;gap:10px;margin-bottom:32px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.svc article{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:10px;align-content:start}
+.svc .tag{font-size:.8rem;font-weight:600;color:var(--coral);letter-spacing:.06em;text-transform:uppercase}
+.svc p{color:var(--ink-soft)}
+.svc .note{font-size:.9rem;border-top:1px dashed var(--line);padding-top:10px}
+
+/* people */
+.people{background:var(--paper-2)}
+.person{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:28px;align-items:start}
+.person+.person{margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}
+.portrait{width:9rem;aspect-ratio:1;max-width:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
+.together{margin:0 0 44px;display:grid;gap:10px}
+.together img{width:100%;max-width:44rem;height:auto;border-radius:14px;display:block}
+.together figcaption{font-size:.9rem;color:var(--ink-soft)}
+.person .body{display:grid;gap:12px}
+.role{color:var(--amber-deep);font-weight:600}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.info{display:grid;gap:18px;align-content:start}
+.info dl{margin:0;display:grid;gap:14px}
+.info dt{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.info dd{margin:0;font-weight:500}
+form{display:grid;gap:16px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;min-width:0}
+textarea{min-height:8rem;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.status{font-size:.92rem;color:var(--ink-soft)}
+
+footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--ink-soft)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.eho{display:inline-flex;align-items:center;gap:8px}
+
+@media (max-width:760px){
+  .hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .person{grid-template-columns:minmax(0,1fr)}
+  .portrait{width:7rem;font-size:2.6rem}
+  .row{grid-template-columns:minmax(0,1fr)}
+  section{padding-block:48px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Sunshine Realty home"><svg viewBox="70 15 395 175" aria-hidden="true"><path d="M150 155 A70 70 0 1 1 228 102" fill="none" stroke="var(--amber)" stroke-width="15"/><polyline points="168,178 290,88 450,180" fill="none" stroke="var(--gold)" stroke-width="15" stroke-linejoin="miter"/><g fill="var(--gold)"><rect x="270" y="128" width="17" height="17"/><rect x="291" y="128" width="17" height="17"/><rect x="270" y="149" width="17" height="17"/><rect x="291" y="149" width="17" height="17"/></g></svg><span>Sunshine Realty</span></a>
+    <nav aria-label="Sections">
+      <a href="/about.html" data-i="n2">About us</a>
+      <a href="/services.html" data-i="n1">How we help</a>
+      <a href="/home-search.html" data-i="n6">Home search</a>
+      <a href="/records-research.html" data-i="n3">Records research</a>
+      <a href="/duke-st.html" data-i="n5">Stay in Georgetown</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">РУС</button></div>
+    <a class="phone callbtn" href="tel:+18432912704"><span class="calltxt" data-i="call">Call </span>843.291.2704</a>
+  </div>
+</header>
+
+<main>
+<section id="search" class="hs">
+  <div class="wrap">
+    <div>
+      <div class="head" style="margin-bottom:16px">
+        <span class="eyebrow" data-i="h_e">Search homes with us</span>
+        <h2 data-i="h_t">Your own home search, straight from the MLS</h2>
+      </div>
+      <p data-i="h_p">We set you up with a personal search portal connected to our local MLS, the same live listing data agents use.</p>
+      <ul>
+        <li data-i="h_1">Browse homes from the searches Matt sets up for your areas and price range, with live prices and status</li>
+        <li data-i="h_2">Save favorites and hide what you don't like</li>
+        <li data-i="h_3">Get emails when new listings match your search</li>
+        <li data-i="h_4">Ask for a showing or send Matt a question with one click</li>
+      </ul>
+    </div>
+    <div>
+      <p data-i="h_q">Fill in the same details Matt enters in the MLS. He sets up your access personally and sends your invitation.</p>
+      <a class="btn" href="#hsf" id="hs-go" data-i="h_b">Get my home-search access</a>
+      <p class="note" data-i="h_n">Free, with no obligation. Your details stay with us.</p>
+    </div>
+  </div>
+  <div class="wrap hsform">
+    <form id="hsf" novalidate>
+      <h3 data-i="hf0">Your details</h3>
+      <div class="row3">
+        <label><span data-i="hfn">First name</span><input name="first" autocomplete="given-name" required></label>
+        <label><span data-i="hfm">Middle name</span><input name="middle" autocomplete="additional-name"></label>
+        <label><span data-i="hfl">Last name</span><input name="last" autocomplete="family-name" required></label>
+      </div>
+      <div class="row">
+        <label><span data-i="hfa1">Additional contact first name (spouse, partner)</span><input name="add_first"></label>
+        <label><span data-i="hfa2">Additional contact last name</span><input name="add_last"></label>
+      </div>
+      <label><span data-i="hfo">Organization (if buying for a company)</span><input name="org" autocomplete="organization"></label>
+      <div class="row">
+        <label><span data-i="hfe">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i="hfe2">Additional email</span><input name="email2" type="email"></label>
+      </div>
+      <div class="row3">
+        <label><span data-i="hfcc">Country code</span><select name="cc"><option>United States (+1)</option><option>Canada (+1)</option><option>Russia (+7)</option><option>Kazakhstan (+7)</option><option>Ukraine (+380)</option><option>Belarus (+375)</option><option>Germany (+49)</option><option>United Kingdom (+44)</option><option>Other</option></select></label>
+        <label><span data-i="hfmo">Mobile (so Matt can text you)</span><input name="mobile" type="tel" autocomplete="tel" required></label>
+        <label><span data-i="hfho">Home phone</span><input name="home_phone" type="tel"></label>
+      </div>
+      <fieldset><legend data-i="hfaddr">Current home address (optional)</legend>
+        <label><span data-i="hfad1">Address</span><input name="addr1" autocomplete="address-line1"></label>
+        <label><span data-i="hfad2">Address 2</span><input name="addr2" autocomplete="address-line2"></label>
+        <div class="row3"><label><span data-i="hfci">City</span><input name="city" autocomplete="address-level2"></label><label><span data-i="hfst">State</span><input name="st" autocomplete="address-level1" maxlength="20"></label><label><span data-i="hfzip">ZIP</span><input name="zip" autocomplete="postal-code" maxlength="12"></label></div>
+      </fieldset>
+      <h3 data-i="hf1">What you're looking for</h3>
+      <div class="row">
+        <label><span data-i="hfpt">Property type</span><select name="ptype"><option value="1 - Residential" data-i="hpt1">Home (Residential)</option><option value="2 - Multi-Family" data-i="hpt2">Multi-family</option><option value="3 - Vacant Land" data-i="hpt3">Land (Vacant Land)</option><option value="4 - Rental" data-i="hpt4">Rental</option></select></label>
+        <label><span data-i="hfsub">Kind of home</span><select name="subtype"><option value="">Any</option><option>Single Family Detached</option><option>Single Family Attached</option><option>Mfg/Mobile Home</option><option>Fractional Ownership</option><option>Other</option></select></label>
+      </div>
+      <fieldset><legend data-i="hfco">County (pick any)</legend>
+        <div class="areas cty">
+          <label class="ck"><input type="checkbox" name="county" value="Charleston">Charleston</label>
+          <label class="ck"><input type="checkbox" name="county" value="Berkeley">Berkeley</label>
+          <label class="ck"><input type="checkbox" name="county" value="Dorchester">Dorchester</label>
+          <label class="ck"><input type="checkbox" name="county" value="Colleton">Colleton</label>
+          <label class="ck"><input type="checkbox" name="county" value="Georgetown">Georgetown</label>
+          <label class="ck"><input type="checkbox" name="county" value="Orangeburg">Orangeburg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Clarendon">Clarendon</label>
+          <label class="ck"><input type="checkbox" name="county" value="Calhoun">Calhoun</label>
+          <label class="ck"><input type="checkbox" name="county" value="Williamsburg">Williamsburg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Beaufort">Beaufort</label>
+        </div>
+        <details><summary data-i="hfco2">Other South Carolina counties</summary><div class="areas cty">
+          <label class="ck"><input type="checkbox" name="county" value="Abbeville">Abbeville</label>
+          <label class="ck"><input type="checkbox" name="county" value="Aiken">Aiken</label>
+          <label class="ck"><input type="checkbox" name="county" value="Allendale">Allendale</label>
+          <label class="ck"><input type="checkbox" name="county" value="Anderson">Anderson</label>
+          <label class="ck"><input type="checkbox" name="county" value="Bamberg">Bamberg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Barnwell">Barnwell</label>
+          <label class="ck"><input type="checkbox" name="county" value="Cherokee">Cherokee</label>
+          <label class="ck"><input type="checkbox" name="county" value="Chester">Chester</label>
+          <label class="ck"><input type="checkbox" name="county" value="Chesterfield">Chesterfield</label>
+          <label class="ck"><input type="checkbox" name="county" value="Darlington">Darlington</label>
+          <label class="ck"><input type="checkbox" name="county" value="Dillon">Dillon</label>
+          <label class="ck"><input type="checkbox" name="county" value="Edgefield">Edgefield</label>
+          <label class="ck"><input type="checkbox" name="county" value="Fairfield">Fairfield</label>
+          <label class="ck"><input type="checkbox" name="county" value="Florence">Florence</label>
+          <label class="ck"><input type="checkbox" name="county" value="Greenville">Greenville</label>
+          <label class="ck"><input type="checkbox" name="county" value="Greenwood">Greenwood</label>
+          <label class="ck"><input type="checkbox" name="county" value="Hampton">Hampton</label>
+          <label class="ck"><input type="checkbox" name="county" value="Horry">Horry</label>
+          <label class="ck"><input type="checkbox" name="county" value="Jasper">Jasper</label>
+          <label class="ck"><input type="checkbox" name="county" value="Kershaw">Kershaw</label>
+          <label class="ck"><input type="checkbox" name="county" value="Lancaster">Lancaster</label>
+          <label class="ck"><input type="checkbox" name="county" value="Laurens">Laurens</label>
+          <label class="ck"><input type="checkbox" name="county" value="Lee">Lee</label>
+          <label class="ck"><input type="checkbox" name="county" value="Lexington">Lexington</label>
+          <label class="ck"><input type="checkbox" name="county" value="Marion">Marion</label>
+          <label class="ck"><input type="checkbox" name="county" value="Marlboro">Marlboro</label>
+          <label class="ck"><input type="checkbox" name="county" value="McCormick">McCormick</label>
+          <label class="ck"><input type="checkbox" name="county" value="Newberry">Newberry</label>
+          <label class="ck"><input type="checkbox" name="county" value="Oconee">Oconee</label>
+          <label class="ck"><input type="checkbox" name="county" value="Pickens">Pickens</label>
+          <label class="ck"><input type="checkbox" name="county" value="Richland">Richland</label>
+          <label class="ck"><input type="checkbox" name="county" value="Saluda">Saluda</label>
+          <label class="ck"><input type="checkbox" name="county" value="Spartanburg">Spartanburg</label>
+          <label class="ck"><input type="checkbox" name="county" value="Sumter">Sumter</label>
+          <label class="ck"><input type="checkbox" name="county" value="Union">Union</label>
+          <label class="ck"><input type="checkbox" name="county" value="York">York</label>
+        </div></details>
+      </fieldset>
+      <div class="row3">
+        <label><span data-i="hfcy">City</span><input name="cityw" placeholder="Mount Pleasant, Summerville…"></label>
+        <label><span data-i="hfzc">Zip Code</span><input name="zipw" placeholder="29464, 29492…"></label>
+        <label><span data-i="hfsd">Subdivision</span><input name="subdiv"></label>
+      </div>
+      <div class="row">
+        <label><span data-i="hfp1">List price from ($)</span><input name="price_min" inputmode="numeric"></label>
+        <label><span data-i="hfp2">List price up to ($)</span><input name="price_max" inputmode="numeric"></label>
+      </div>
+      <div class="row3">
+        <label><span data-i="hfbd">Total beds, at least</span><select name="beds"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label><span data-i="hfbf">Full baths, at least</span><select name="baths"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label><span data-i="hfbh">Half baths, at least</span><select name="halfbaths"><option value="">Any</option><option>1</option><option>2</option></select></label>
+      </div>
+      <div class="row3">
+        <label><span data-i="hfsq">Total approx. sq ft, at least</span><input name="sqft" inputmode="numeric"></label>
+        <label><span data-i="hfac">Acreage, at least</span><input name="acres" inputmode="decimal"></label>
+        <label><span data-i="hfyb">Year built, from</span><input name="year" inputmode="numeric" maxlength="4"></label>
+      </div>
+      <label><span data-i="hfwh">When are you planning to move?</span><select name="timeline"><option value="">—</option><option data-i="hw1">Within 3 months</option><option data-i="hw2">3 to 6 months</option><option data-i="hw3">6 to 12 months</option><option data-i="hw4">Just looking</option></select></label>
+      <label><span data-i="hfnt">Anything else Matt should know</span><textarea name="notes" placeholder=""></textarea></label>
+      <label class="ck agree"><input type="checkbox" name="agree" required><span data-i="hfag">Please add me as a contact and send my invitation to the home-search portal.</span></label>
+      <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="actions"><button class="btn" type="submit" data-i="hfs">Request my home-search access</button><span class="status" id="hs-status" role="status"></span></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sunshine Realty · Greater Charleston, SC · <a class="phone" href="tel:+18432912704">843.291.2704</a></span>
+    <span data-i="fb">Matt Yinger, Broker-in-Charge</span>
+    <span><span data-i="sis">Sister business:</span> <a href="https://sunshinetranslationservices.com/">Sunshine Translation Services</a></span>
+    <span class="eho">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 1 9h2.5v9h13V9H19z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 11h7M6.5 14h7" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span data-i="eho">Equal Housing Opportunity</span>
+    </span>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>
