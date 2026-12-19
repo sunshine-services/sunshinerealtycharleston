@@ -97,6 +97,9 @@ html:lang(ru) .smile{font-family:"Marck Script",cursive;font-size:2rem}
 .indep{font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--amber-deep)}
 .values p{font-size:1.1rem;max-width:none}
 
+.hs{background:linear-gradient(135deg,#fff8e8,#fdf1d6);}.hs .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hs ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.hs .note{font-size:.9rem;opacity:.8;margin-top:12px}
+@media(max-width:760px){.hs .wrap{grid-template-columns:minmax(0,1fr)}}
 section{padding-block:64px}
 .head{display:grid;gap:10px;margin-bottom:32px}
 
@@ -151,6 +154,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
   <div class="wrap">
     <nav aria-label="Sections">
       <a href="#services" data-i="n1">How we help</a>
+      <a href="#search" data-i="n6">Home search</a>
       <a href="#about" data-i="n2">About us</a>
       <a href="/records-research.html" data-i="n3">Records research</a>
       <a href="/duke-st.html" data-i="n5">Stay in Georgetown</a>
@@ -238,6 +242,29 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
   </div>
 </section>
 
+
+<section id="search" class="hs">
+  <div class="wrap">
+    <div>
+      <div class="head" style="margin-bottom:16px">
+        <span class="eyebrow" data-i="h_e">Search homes with us</span>
+        <h2 data-i="h_t">Your own home search, straight from the MLS</h2>
+      </div>
+      <p data-i="h_p">We set you up with a personal search portal connected to our local MLS, the same live listing data agents use.</p>
+      <ul>
+        <li data-i="h_1">Browse homes from the searches Matt sets up for your areas and price range, with live prices and status</li>
+        <li data-i="h_2">Save favorites and hide what you don't like</li>
+        <li data-i="h_3">Get emails when new listings match your search</li>
+        <li data-i="h_4">Ask for a showing or send Matt a question with one click</li>
+      </ul>
+    </div>
+    <div>
+      <p data-i="h_q">Tell us where and what you're looking for. Matt sets up your access personally and sends your invitation.</p>
+      <a class="btn" href="#contact" id="hs-go" data-i="h_b">Get my home-search access</a>
+      <p class="note" data-i="h_n">Free, with no obligation. Your details stay with us.</p>
+    </div>
+  </div>
+</section>
 <section id="about" class="people">
   <div class="wrap">
     <div class="head">
@@ -301,6 +328,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
           <option value="Investment or renovation property" data-i="o4">Investment or renovation property</option>
           <option value="Forensic title research" data-i="o5">Forensic title research</option>
           <option value="Staying at our Georgetown home" data-i="o7">Staying at our Georgetown home</option>
+          <option value="Home-search portal access" data-i="o8">Home-search portal access</option>
           <option value="Something else" data-i="o6">Something else</option>
         </select>
       </label>

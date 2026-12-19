@@ -5,7 +5,7 @@
 
   var RU = {
     // navigation and shared
-    n1: 'Чем мы помогаем', n2: 'О нас', n3: 'Поиск по архивам', n4: 'Контакты', n5: 'Отдых в Джорджтауне',
+    n1: 'Чем мы помогаем', n2: 'О нас', n3: 'Поиск по архивам', n4: 'Контакты', n5: 'Отдых в Джорджтауне', n6: 'Поиск домов',
     call: 'Звонок ', orcall: 'или звоните',
     fb: 'Мэтт Йингер, ответственный брокер', sis: 'Наша вторая компания:', eho: 'Равные возможности в жилищной сфере',
     // home page
@@ -41,7 +41,16 @@
     dph: 'Телефон', dof: 'Офис', dsv: 'Работаем', dsv2: 'Большой Чарльстон',
     fn: 'Имя', fp: 'Телефон', fe: 'Эл. почта', ft: 'Меня интересует', fm: 'Сообщение', fs: 'Отправить',
     o1: 'Покупка дома', o2: 'Продажа дома', o3: 'Международная покупка или продажа', o4: 'Инвестиционный объект или ремонт',
-    o5: 'Исследование права собственности', o6: 'Другое', o7: 'Отдых в нашем доме в Джорджтауне',
+    o5: 'Исследование права собственности', o6: 'Другое', o7: 'Отдых в нашем доме в Джорджтауне', o8: 'Доступ к порталу поиска домов',
+    h_e: 'Ищите дома вместе с нами', h_t: 'Ваш собственный поиск домов прямо из MLS',
+    h_p: 'Мы откроем вам личный портал поиска, подключённый к нашей местной базе MLS, — те же актуальные данные, с которыми работают агенты.',
+    h_1: 'Смотрите дома из поисков, которые Мэтт настроит под ваши районы и бюджет, с актуальными ценами и статусом',
+    h_2: 'Сохраняйте понравившиеся дома и скрывайте неподходящие',
+    h_3: 'Получайте письма, когда появляются новые подходящие объекты',
+    h_4: 'Одним нажатием запросите показ или задайте Мэтту вопрос',
+    h_q: 'Расскажите, где и что вы ищете. Мэтт лично откроет вам доступ и пришлёт приглашение.',
+    h_b: 'Получить доступ к поиску', h_n: 'Бесплатно и без обязательств. Ваши данные остаются у нас.',
+    pm: 'Районы:\nЦена до:\nСпальни:\nКогда планируете переезд:', pp: 'Телефон (чтобы Мэтт мог написать вам)',
     // Duke St page
     d0: 'Отдых в Джорджтауне', d1: 'Исторический Джорджтаун',
     d2: 'Наш отреставрированный кирпичный дом начала XX века в историческом районе Джорджтауна (Южная Каролина) — для тех, кто хочет настоящего прибрежного Юга без толп.',
@@ -63,16 +72,17 @@
     g7: 'Вид с угла',
     g8: 'Двор',
     // form status
-    st_missing: 'Пожалуйста, укажите имя, правильный адрес эл. почты и сообщение.',
+    st_missing: 'Пожалуйста, укажите имя, правильный адрес эл. почты и сообщение (а для доступа к поиску домов — телефон).',
     st_sending: 'Отправка…',
     st_ok: 'Спасибо! Мы получили ваше сообщение и скоро ответим. Копия подтверждения отправлена вам на почту.',
     st_err: 'К сожалению, сообщение не отправилось. Позвоните, пожалуйста: 843.291.2704.'
   };
   var EN_STATUS = {
-    st_missing: 'Please add your name, a valid email and a message.',
+    st_missing: 'Please add your name, a valid email and a message (and your phone for home-search access).',
     st_sending: 'Sending…',
     st_ok: 'Thank you. We received your message, and a confirmation is on its way to your inbox.',
-    st_err: 'Sorry, that didn\'t go through. Please call 843.291.2704.'
+    st_err: 'Sorry, that didn\'t go through. Please call 843.291.2704.',
+    pm: 'Areas:\nPrice up to:\nBedrooms:\nWhen are you planning to move:', pp: 'Phone (so Matt can text you)'
   };
 
   var nodes = document.querySelectorAll('[data-i]');
@@ -100,6 +110,24 @@
   function t(k) { return lang === 'ru' ? RU[k] : EN_STATUS[k]; }
 
   var form = document.getElementById('msg');
+  // Home-search portal request: pick the topic, ask for a phone number, and give a short template for the message.
+  var topic = document.getElementById('f-topic'), phone = document.getElementById('f-phone'), msgBox = document.getElementById('f-message');
+  function portalMode() {
+    if (!topic || !phone) return;
+    var on = topic.value === 'Home-search portal access';
+    phone.required = on;
+    var lab = phone.parentNode.querySelector('span');
+    if (lab) lab.textContent = on ? t('pp') : (lang === 'ru' ? RU.fp : EN.fp);
+    if (on && msgBox && !msgBox.value.trim()) msgBox.value = t('pm');
+  }
+  if (topic) topic.addEventListener('change', portalMode);
+  var go = document.getElementById('hs-go');
+  if (go) go.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (topic) { topic.value = 'Home-search portal access'; portalMode(); }
+    var c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () { var n = document.getElementById('f-name'); if (n) n.focus({ preventScroll: true }); }, 600);
+  });
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var s = document.getElementById('f-status'), b = document.getElementById('f-send');
