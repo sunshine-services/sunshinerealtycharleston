@@ -55,7 +55,7 @@ a{color:var(--amber-deep)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 .top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:.95rem}
 .top nav a{color:var(--ink);text-decoration:none}
-.top nav a:hover{color:var(--amber-deep)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--amber-deep)}
 a.phone{color:inherit;text-decoration:none}
 a.phone:hover{color:var(--amber-deep)}
 .phone{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
@@ -163,9 +163,9 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 <header class="top">
   <div class="wrap">
     <nav aria-label="Sections">
-      <a href="/">Sunshine Realty home</a>
-      <a href="#services">What I do</a>
-      <a href="#rates">Rates</a>
+      <a href="/#services">How we help</a>
+      <a href="/#about">About us</a>
+      <a href="/records-research.html" aria-current="page">Records research</a>
       <a href="/duke-st.html">Stay in Georgetown</a>
       <a href="#contact">Contact</a>
     </nav>
