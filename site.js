@@ -31,7 +31,7 @@
     s4l: 'Поиск документов и генеалогические исследования &rarr;',
     s4n: 'Исследование помогает вашей проверке объекта. Заключение о праве собственности и закрытие сделки проводит адвокат штата Южная Каролина.',
     a0: 'Небольшая фирма — сознательно',
-    cap: 'Мэтт и Юлия',
+    cap: 'Мэтт и Юлия', mn: 'Мэтт Йингер', alt1: 'Мэтт и Юлия у магазина в районе Чарльстона',
     mr: 'Ответственный брокер · CIPS',
     m1: 'Мэтт работает риелтором (REALTOR®) с 2015 года и брокером в Южной Каролине с 2019 года, когда основал Sunshine Realty. Выпускник Университета штата Флорида, он много лет жил, учился и работал в Германии, Украине и России, в том числе в посольстве США в Москве (1999–2006), где получил награду Государственного департамента за заслуги (Meritorious Honor Award).',
     m2: 'Он имеет квалификацию сертифицированного специалиста по международной недвижимости (CIPS), а в 2025 году три месяца изучал рынки недвижимости в Азии, на Ближнем Востоке и в Европе. Говорит по-русски и по-немецки, читает по-украински.',
@@ -114,6 +114,7 @@
       var k = n.dataset.i, v = l === 'ru' ? RU[k] : EN[k];
       if (v != null) n.innerHTML = v;
     });
+    document.querySelectorAll('[data-ia]').forEach(function (n) { var k = n.getAttribute('data-ia'); if (!n.hasAttribute('data-alt-en')) n.setAttribute('data-alt-en', n.alt); n.alt = l === 'ru' && RU[k] ? RU[k] : n.getAttribute('data-alt-en'); });
     document.documentElement.lang = l;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
     try { localStorage.setItem('sr-lang', l); } catch (e) {}
