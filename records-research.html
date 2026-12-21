@@ -295,9 +295,9 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
       </div>
       <p data-i="rr44">Names, dates, places, and which county you think the record is in. I'll reply personally with what I can find and what it would take.</p>
       <dl>
-        <div><dt data-i="rr45">Phone</dt><dd><a class="phone" href="tel:+18432912704">843.291.2704</a></dd></div>
         <div><dt data-i="rr46">Based in</dt><dd data-i="rr47">Huger, SC (Berkeley County)</dd></div>
       </dl>
+      <p><a class="btn" href="/matt/matt-yinger.vcf" data-i="svm">Save Matt's contact</a></p>
     </div>
 
     <form id="msg" novalidate>
@@ -329,7 +329,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Sunshine Realty · Huger, SC · <a class="phone" href="tel:+18432912704">843.291.2704</a></span>
+    <span>© 2026 Sunshine Realty · Huger, SC</span>
     <span data-i="rrmy">Matt Yinger</span>
     <span><a href="/matt/matt-yinger.vcf" data-i="svm2">Save Matt's contact</a></span>
     <span><a href="/georgetown/" data-i="n5">Stay in Georgetown</a></span>
@@ -338,7 +338,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 </footer>
 
 <script>
-var MSG={en:{miss:'Please add your name, a valid email and a message.',send:'Sending…',ok:'Thank you. Matt will be in touch soon, and a confirmation is on its way to your inbox.',err:'Sorry, that didn\'t go through. Please call 843.291.2704.'},ru:{miss:'Пожалуйста, укажите имя, правильный адрес эл. почты и сообщение.',send:'Отправка…',ok:'Спасибо! Мэтт скоро свяжется с вами, а подтверждение уже отправлено вам на почту.',err:'К сожалению, сообщение не отправилось. Позвоните, пожалуйста: 843.291.2704.'},uk:{miss:'Будь ласка, вкажіть ім’я, правильну адресу ел. пошти та повідомлення.',send:'Надсилання…',ok:'Дякуємо! Метт скоро зв’яжеться з вами, а підтвердження вже надіслано вам на пошту.',err:'На жаль, повідомлення не надіслано. Зателефонуйте, будь ласка: 843.291.2704.'},de:{miss:'Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und eine Nachricht an.',send:'Wird gesendet…',ok:'Vielen Dank! Matt meldet sich bald, und eine Bestätigung ist unterwegs in Ihr Postfach.',err:'Leider hat das nicht geklappt. Bitte rufen Sie an: 843.291.2704.'}};
+var MSG={en:{miss:'Please add your name, a valid email and a message.',send:'Sending…',ok:'Thank you. Matt will be in touch soon, and a confirmation is on its way to your inbox.',err:'Sorry, that didn\'t go through. Please try again in a moment.'},ru:{miss:'Пожалуйста, укажите имя, правильный адрес эл. почты и сообщение.',send:'Отправка…',ok:'Спасибо! Мэтт скоро свяжется с вами, а подтверждение уже отправлено вам на почту.',err:'К сожалению, сообщение не отправилось. Попробуйте ещё раз чуть позже.'},uk:{miss:'Будь ласка, вкажіть ім’я, правильну адресу ел. пошти та повідомлення.',send:'Надсилання…',ok:'Дякуємо! Метт скоро зв’яжеться з вами, а підтвердження вже надіслано вам на пошту.',err:'На жаль, повідомлення не надіслано. Спробуйте ще раз трохи згодом.'},de:{miss:'Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und eine Nachricht an.',send:'Wird gesendet…',ok:'Vielen Dank! Matt meldet sich bald, und eine Bestätigung ist unterwegs in Ihr Postfach.',err:'Leider hat das nicht geklappt. Bitte versuchen Sie es gleich noch einmal.'}};
 function curLang(){var l='en';try{l=localStorage.getItem('sr-lang')||'en';}catch(e){}return MSG[l]?l:'en';}
 function M(k){return MSG[curLang()][k];}
 var FORM_URL = 'https://script.google.com/macros/s/AKfycbwZ7ucaD4Xn64LQfxrj3tuMoM6WNJD6VsVWIiXQ70zXOThKeSREfRyUdkcLeKzKsKgZ/exec';
