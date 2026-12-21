@@ -232,7 +232,13 @@ h2{color:var(--gt-brick-d)}
 footer{background:#3a2420!important}
 @media(max-width:600px){.top .brand b{font-size:25px!important;white-space:normal!important;line-height:.95!important;max-width:9ch}.top .brand svg{width:40px!important}}
 </style>
-</head><body>
+<style>/* Georgetown readability in dark mode and footer */
+:root{--amber-deep:#8a5204}
+footer{color:#eadfd4!important}footer a{color:#f3c27a!important}footer span{color:#eadfd4!important}
+.top nav a:nth-child(3){background:#8c6420!important}
+.ask,.btn-gold{background:#8c6420!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top .sub,:root:not([data-theme="light"]) .top .sub span{color:#cdb8ac!important}:root:not([data-theme="light"]) body{background:#17110f!important}:root:not([data-theme="light"]) .top{background:#221815!important}:root:not([data-theme="light"]) .contact{background:#221815!important}:root:not([data-theme="light"]) h2{color:#eaa492}:root:not([data-theme="light"]) .top .brand b{color:#eaa492!important}:root:not([data-theme="light"]) .lang button[data-l=de]{color:#ececec!important}:root:not([data-theme="light"]) .lang button[aria-pressed=true][data-l=de]{color:#111!important}:root:not([data-theme="light"]) .lang button[data-l=ru]{color:#ff6b5e!important}:root:not([data-theme="light"]) .lang button[aria-pressed=true][data-l=ru]{color:#d52b1e!important}}
+:root[data-theme="dark"] .top .sub,:root[data-theme="dark"] .top .sub span{color:#cdb8ac!important}:root[data-theme="dark"] body{background:#17110f!important}:root[data-theme="dark"] .top{background:#221815!important}:root[data-theme="dark"] .contact{background:#221815!important}:root[data-theme="dark"] h2{color:#eaa492}:root[data-theme="dark"] .top .brand b{color:#eaa492!important}</style></head><body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/georgetown/" aria-label="Historic Georgetown"><svg viewBox="0 0 64 52" aria-hidden="true"><path d="M4 22 L32 4 L60 22" fill="none" stroke="#9a3b2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="10" y="22" width="44" height="26" fill="#9a3b2b" rx="1.5"/><g fill="#fffaf1"><rect x="14" y="26" width="4" height="22"/><rect x="25" y="26" width="4" height="22"/><rect x="35" y="26" width="4" height="22"/><rect x="46" y="26" width="4" height="22"/></g><rect x="6" y="46" width="52" height="4" fill="#2f5d50" rx="1"/></svg><b>Historic Georgetown</b></a>
