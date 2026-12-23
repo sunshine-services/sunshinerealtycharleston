@@ -60,5 +60,127 @@
   "rr47",
   "rrmy"
  ],
- "skip_browser": []
+ "skip_browser": [],
+ "localize": {
+  "pages": [
+   "index.html",
+   "services.html",
+   "home-search.html",
+   "records-research.html",
+   "contact.html",
+   "georgetown/index.html",
+   "georgetown/ask/index.html"
+  ],
+  "base": "html",
+  "locale": {
+   "ru": "ru_RU",
+   "uk": "uk_UA",
+   "de": "de_DE"
+  },
+  "cross": {
+   "sunshinetranslationservices.com": [
+    "/"
+   ]
+  },
+  "seo": {
+   "index.html": {
+    "ru": [
+     "Sunshine Realty Charleston | Независимый брокер по недвижимости, Большой Чарльстон, Южная Каролина",
+     "Sunshine Realty — независимое брокерское агентство недвижимости, которым руководит сам брокер. Помогаем покупателям, продавцам и инвесторам по всему Большому Чарльстону, Южная Каролина."
+    ],
+    "uk": [
+     "Sunshine Realty Charleston | Незалежний брокер з нерухомості, Великий Чарлстон, Південна Кароліна",
+     "Sunshine Realty — незалежна брокерська агенція нерухомості, якою керує сам брокер. Допомагаємо покупцям, продавцям та інвесторам у всьому Великому Чарлстоні, Південна Кароліна."
+    ],
+    "de": [
+     "Sunshine Realty Charleston | Unabhängiger Immobilienmakler, Großraum Charleston SC",
+     "Sunshine Realty ist ein unabhängiges, vom Makler selbst geführtes Immobilienunternehmen für Käufer, Verkäufer und Investoren im gesamten Großraum Charleston, South Carolina."
+    ]
+   },
+   "services.html": {
+    "ru": [
+     "Услуги по недвижимости | Покупка, продажа, иностранные клиенты | Sunshine Realty",
+     "Покупка и продажа по всему Большому Чарльстону, помощь иностранным покупателям и продавцам (CIPS), инвестиционная недвижимость и ремонт, исследование права собственности. Работаем на английском, русском и немецком."
+    ],
+    "uk": [
+     "Послуги з нерухомості | Купівля, продаж, іноземні клієнти | Sunshine Realty",
+     "Купівля та продаж у всьому Великому Чарлстоні, допомога іноземним покупцям і продавцям (CIPS), інвестиційна нерухомість і ремонт, дослідження права власності. Працюємо англійською, російською та німецькою."
+    ],
+    "de": [
+     "Immobiliendienste | Kauf, Verkauf, internationale Kunden | Sunshine Realty",
+     "Kauf und Verkauf im gesamten Großraum Charleston, Hilfe für internationale Käufer und Verkäufer (CIPS), Investment- und Renovierungsobjekte sowie Eigentumsrecherche. Beratung auf Englisch, Russisch und Deutsch."
+    ]
+   },
+   "home-search.html": {
+    "ru": [
+     "Поиск домов в Чарльстоне (SC) с актуальными объявлениями MLS | Sunshine Realty",
+     "Личный портал поиска домов, подключённый к MLS Чарльстона: актуальные цены и статусы, избранное и уведомления о новых объектах по электронной почте. Настраивает лично ваш брокер."
+    ],
+    "uk": [
+     "Пошук будинків у Чарлстоні (SC) з актуальними оголошеннями MLS | Sunshine Realty",
+     "Особистий портал пошуку будинків, підключений до MLS Чарлстона: актуальні ціни та статуси, обране й сповіщення про нові об'єкти електронною поштою. Налаштовує особисто ваш брокер."
+    ],
+    "de": [
+     "Haussuche in Charleston SC mit aktuellen MLS-Angeboten | Sunshine Realty",
+     "Ihr persönliches Suchportal mit Anbindung an das MLS von Charleston: aktuelle Preise und Status, gespeicherte Favoriten und Benachrichtigungen per E-Mail bei neuen Angeboten, persönlich eingerichtet von Ihrem Makler."
+    ]
+   },
+   "records-research.html": {
+    "ru": [
+     "Поиск по архивам и генеалогические исследования | Sunshine Realty",
+     "Личный поиск документов и исследование истории семьи в Лоукантри (Южная Каролина): наследственные дела, завещания, сделки, планы участков и кладбищенские записи в округах Беркли, Чарльстон, Дорчестер и соседних."
+    ],
+    "uk": [
+     "Пошук в архівах і генеалогічні дослідження | Sunshine Realty",
+     "Особистий пошук документів і дослідження історії родини в Лоукантрі (Південна Кароліна): спадкові справи, заповіти, угоди, плани ділянок і цвинтарні записи в округах Берклі, Чарлстон, Дорчестер та сусідніх."
+    ],
+    "de": [
+     "Archivrecherche und Familienforschung | Sunshine Realty",
+     "Persönliche Recherche vor Ort und Familienforschung im Lowcountry von South Carolina: Nachlassakten, Testamente, Urkunden, Flurkarten und Friedhofsregister in Berkeley, Charleston, Dorchester und benachbarten Countys."
+    ]
+   },
+   "contact.html": {
+    "ru": [
+     "Контакты Sunshine Realty | Брокер по недвижимости в Чарльстоне (SC)",
+     "Расскажите Sunshine Realty, что вы ищете: покупка, продажа, покупка из-за рубежа, инвестиционная недвижимость или исследование права собственности в Большом Чарльстоне. Мэтт Йингер ответит лично."
+    ],
+    "uk": [
+     "Контакти Sunshine Realty | Брокер з нерухомості в Чарлстоні (SC)",
+     "Розкажіть Sunshine Realty, що ви шукаєте: купівля, продаж, купівля з-за кордону, інвестиційна нерухомість або дослідження права власності у Великому Чарлстоні. Метт Їнґер відповість особисто."
+    ],
+    "de": [
+     "Kontakt Sunshine Realty | Immobilienmakler in Charleston SC",
+     "Sagen Sie Sunshine Realty, was Sie suchen: Kauf, Verkauf, Erwerb aus dem Ausland, Investmentobjekte oder Eigentumsrecherche im Großraum Charleston. Matt Yinger antwortet persönlich."
+    ]
+   },
+   "georgetown/index.html": {
+    "ru": [
+     "Historic Georgetown — 1020 Duke St, Джорджтаун, Южная Каролина",
+     "Наш отреставрированный кирпичный дом начала XX века в историческом районе Джорджтауна (Южная Каролина): до 9 гостей, пять спален, пешком до набережной Harborwalk. Бронирование на Airbnb или напишите нам."
+    ],
+    "uk": [
+     "Historic Georgetown — 1020 Duke St, Джорджтаун, Південна Кароліна",
+     "Наш відреставрований цегляний будинок початку XX століття в історичному районі Джорджтауна (Південна Кароліна): до 9 гостей, п'ять спалень, пішки до набережної Harborwalk. Бронювання на Airbnb або напишіть нам."
+    ],
+    "de": [
+     "Historic Georgetown — 1020 Duke St, Georgetown SC",
+     "Unser restauriertes Backsteinhaus aus dem frühen 20. Jahrhundert im historischen Viertel von Georgetown, SC: bis zu 9 Gäste, fünf Schlafzimmer, zu Fuß zum Harborwalk. Buchung über Airbnb, oder fragen Sie uns direkt."
+    ]
+   },
+   "georgetown/ask/index.html": {
+    "ru": [
+     "Задать вопрос — Historic Georgetown, 1020 Duke St",
+     "Вопросы о проживании в Historic Georgetown, 1020 Duke St, Джорджтаун (Южная Каролина): напишите нам, и мы ответим лично."
+    ],
+    "uk": [
+     "Поставити запитання — Historic Georgetown, 1020 Duke St",
+     "Запитання про проживання в Historic Georgetown, 1020 Duke St, Джорджтаун (Південна Кароліна): напишіть нам, і ми відповімо особисто."
+    ],
+    "de": [
+     "Fragen Sie uns — Historic Georgetown, 1020 Duke St",
+     "Fragen zu einem Aufenthalt im Historic Georgetown, 1020 Duke St, Georgetown SC: Schreiben Sie uns, wir antworten persönlich."
+    ]
+   }
+  }
+ }
 }
