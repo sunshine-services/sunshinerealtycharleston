@@ -122,24 +122,28 @@
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
   var lang = 'en';
 
-  // Switching language keeps the reader at the same spot: anchor on the block at the top of the screen.
-  function keepPlace(fn) {
-    var top = document.querySelector('.top'), off = 0;
-    if (top && /sticky|fixed/.test(getComputedStyle(top).position)) off = top.getBoundingClientRect().bottom;
-    var a = null, y = 0;
-    if (window.scrollY > 0) {
-      var list = document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main figure, main label, main .btn, main .cta, main .vc, main input, main textarea, footer span');
-      var mid = off + (window.innerHeight - off) / 2, best = null, bh = 1e9;
-      for (var i = 0; i < list.length; i++) { var r = list[i].getBoundingClientRect(); if (!r.height) continue;
-        if (r.top <= mid && r.bottom >= mid && r.height < bh) { best = list[i]; bh = r.height; }
-        else if (!best && r.top > mid) { best = list[i]; break; } }
-      if (best) { a = best; y = best.getBoundingClientRect().top; }
-    }
-    var html = document.documentElement, sb = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
+  function keepPlace(fn){
+    /* switching language never moves the page: hold the block at mid-screen (or, if the language switch rebuilt it, its nearest surviving container) at the same spot, also while new pictures and text settle */
+    var nav=document.querySelector('.top'),off=nav&&/sticky|fixed/.test(getComputedStyle(nav).position)?nav.getBoundingClientRect().bottom:0;
+    var html=document.documentElement,sb=html.style.scrollBehavior;html.style.scrollBehavior='auto';
+    if(window.scrollY<=0){fn();html.style.scrollBehavior=sb;return;}
+    var mid=off+(innerHeight-off)/2,a=null;
+    var P=document.elementsFromPoint?document.elementsFromPoint(innerWidth/2,mid):[];
+    for(var q=0;q<P.length;q++){var rr=P[q].getBoundingClientRect();if(P[q]===html||P[q]===document.body)break;if(rr.height>0&&rr.height<innerHeight*.6&&!(nav&&nav.contains(P[q]))){a=P[q];break}}
+    if(!a){var bh=1e9,L=document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main figure, main label, main .btn, main .cta, main .vc, main input, main textarea, footer span');
+    for(var i=0;i<L.length;i++){var r=L[i].getBoundingClientRect();if(!r.height)continue;if(r.top<=mid&&r.bottom>=mid&&r.height<bh){a=L[i];bh=r.height}else if(!a&&r.top>mid){a=L[i];break}}}
+    var chain=[];for(var n=a;n&&n!==document.body;n=n.parentElement)chain.push([n,n.getBoundingClientRect().top,n.parentElement?Array.prototype.indexOf.call(n.parentElement.children,n):0]);
+    var H0=html.scrollHeight;
     fn();
-    if (a) window.scrollBy(0, a.getBoundingClientRect().top - y);
-    html.style.scrollBehavior = sb;
+    if(html.scrollHeight<H0){html.style.minHeight=H0+'px';var rel=function(){var y=window.scrollY;html.style.minHeight='';if(y+innerHeight>html.scrollHeight){html.style.minHeight=H0+'px'}else{removeEventListener('scroll',rel)}};addEventListener('scroll',rel,{passive:true})}
+    function fix(){var ok=function(e){return e.isConnected&&e.getClientRects().length};for(var k=0;k<chain.length;k++){if(!ok(chain[k][0]))continue;var el=chain[k][0],lv=k;for(var j=k-1;j>=0;j--){var c=el.children[chain[j][2]];if(!c||!c.getClientRects().length)break;el=c;lv=j}var d=el.getBoundingClientRect().top-chain[lv][1];if(Math.abs(d)>.5)window.scrollBy(0,d);return}}
+    fix();
+    var t0=Date.now(),stop=false,ev=['wheel','touchstart','keydown','mousedown'];
+    function cancel(){stop=true}
+    ev.forEach(function(x){addEventListener(x,cancel,{passive:true})});
+    (function loop(){if(stop||Date.now()-t0>1200){ev.forEach(function(x){removeEventListener(x,cancel)});html.style.scrollBehavior=sb;return}fix();requestAnimationFrame(loop)})();
   }
+  
   function setLang(l) {
     lang = l;
     nodes.forEach(function (n) {
