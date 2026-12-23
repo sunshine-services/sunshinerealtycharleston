@@ -155,6 +155,7 @@
     });
     document.querySelectorAll('[data-ia]').forEach(function (n) { var k = n.getAttribute('data-ia'); if (!n.hasAttribute('data-alt-en')) n.setAttribute('data-alt-en', n.alt); n.alt = l !== 'en' && D[l][k] ? D[l][k] : n.getAttribute('data-alt-en'); });
     document.documentElement.lang = l;
+    if (window.PAGE_TITLES && window.PAGE_TITLES[l]) document.title = window.PAGE_TITLES[l];
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
     try { localStorage.setItem('sr-lang', l); } catch (e) {}
     // show the address of the matching language page, without reloading or moving the page
