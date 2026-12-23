@@ -118,9 +118,11 @@
   };
 
   var nodes = document.querySelectorAll('[data-i]');
-  var EN = {};
+  // Language pages (/ru/, /uk/, /de/) are built from these pages by _tools/site.py; they carry the English text in EN_BASE.
+  var EN = {}; if (window.EN_BASE) Object.keys(window.EN_BASE).forEach(function (k) { EN[k] = window.EN_BASE[k]; });
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
-  var lang = 'en';
+  var PL = document.documentElement.getAttribute('data-pl') || 'en';   // language the page was built in
+  var lang = PL;
 
   function keepPlace(fn){
     /* switching language never moves the page: hold the block at mid-screen (or, if the language switch rebuilt it, its nearest surviving container) at the same spot, also while new pictures and text settle */
@@ -155,6 +157,9 @@
     document.documentElement.lang = l;
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
     try { localStorage.setItem('sr-lang', l); } catch (e) {}
+    // show the address of the matching language page, without reloading or moving the page
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+    if (alt && history.replaceState) { try { var u = new URL(alt.href); if (u.pathname !== location.pathname) history.replaceState(null, '', u.pathname + location.search + location.hash); } catch (e) {} }
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () { keepPlace(function () { setLang(b.dataset.l); }); });
@@ -162,7 +167,9 @@
   var saved = null;
   try { saved = localStorage.getItem('sr-lang'); } catch (e) {}
   var nl = ((navigator.language || '').slice(0, 2)).toLowerCase();
-  if (saved && D[saved]) setLang(saved); else if (!saved && D[nl]) setLang(nl);
+  var ok = function (x) { return x === 'en' || !!D[x]; };
+  var start = saved && ok(saved) ? saved : (PL !== 'en' ? PL : (D[nl] ? nl : 'en'));
+  if (start !== 'en' || PL !== 'en') setLang(start);
 
   function t(k) { return lang === 'en' ? EN_STATUS[k] : D[lang][k]; }
 
