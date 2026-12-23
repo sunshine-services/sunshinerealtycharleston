@@ -1,0 +1,64 @@
+{
+ "host": "sunshinerealtycharleston.com",
+ "langs": [
+  "en",
+  "ru",
+  "uk",
+  "de"
+ ],
+ "lang_key": "sr-lang",
+ "max_kb": 150,
+ "partials": [
+  {
+   "tag": "header",
+   "file": "_partials/header.html",
+   "pages": [
+    "index.html",
+    "services.html",
+    "contact.html",
+    "home-search.html",
+    "records-research.html",
+    "learn/index.html"
+   ]
+  },
+  {
+   "tag": "footer",
+   "file": "_partials/footer.html",
+   "pages": [
+    "index.html",
+    "services.html",
+    "contact.html",
+    "home-search.html",
+    "learn/index.html"
+   ]
+  },
+  {
+   "tag": "footer",
+   "file": "_partials/footer-records.html",
+   "pages": [
+    "records-research.html"
+   ]
+  }
+ ],
+ "versioned": [
+  "/site.js"
+ ],
+ "allow_text": [],
+ "expected_unlinked": [],
+ "same_in_all_languages": [
+  "fb",
+  "fn",
+  "mn",
+  "jn",
+  "mr",
+  "tb2",
+  "tbc",
+  "dlic2",
+  "gt1",
+  "gt3",
+  "rl1",
+  "rr47",
+  "rrmy"
+ ],
+ "skip_browser": []
+}
