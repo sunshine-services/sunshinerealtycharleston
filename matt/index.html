@@ -26,7 +26,6 @@ html,body{margin:0;background:#0f2552;color:#fff;font-family:Inter,system-ui,san
 main{max-width:480px;margin:0 auto;padding:28px 22px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .wm{font-family:"STS Logo","Cormorant Garamond",serif;font-size:30px;line-height:1.05;-webkit-text-stroke:.5px #fff;text-align:left}
-.ct{font-family:"STS Logo","Cormorant Garamond",serif;font-size:25px;color:#ff5a5a;-webkit-text-stroke:.5px #ff5a5a}
 .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:15px;font-weight:600}
 .f{display:inline-flex;align-items:center;gap:7px}
 .photo{width:170px;height:170px;border-radius:50%;object-fit:cover;border:5px solid #f2b632;margin-top:10px}
@@ -40,10 +39,6 @@ h1{margin:4px 0 0;font:700 54px/1 "Cormorant Garamond",Georgia,serif}
 .lines a{color:#dbe4f5;text-decoration:none}
 a:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
 .lic{font:700 22px/1.2 "Cormorant Garamond",Georgia,serif;color:#ffd21f;margin-top:2px}.lic span{color:#ffe98a;font-weight:600}
-.join{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 4px;color:#f2b632;font:400 21px "STS Logo","Cormorant Garamond",serif;-webkit-text-stroke:.4px #f2b632}
-.join::before,.join::after{content:"";flex:1;height:1px;background:#f2b63266}
-.sts{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.sts b{font:400 26px/1.05 "STS Logo","Cormorant Garamond",serif;-webkit-text-stroke:.5px #fff;text-align:left}
 </style>
 </head>
 <body>
@@ -78,14 +73,10 @@ a:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
 <a href="https://sunshinerealtycharleston.com/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="re">Real estate</span></a>
 <a href="https://sunshinetranslationservices.com/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg><span data-t="tr">Translations</span></a>
 </div>
-<div class="join"><span data-t="join">in conjunction with</span></div>
-<a class="sts" href="https://sunshinetranslationservices.com/"><svg width="64" height="53" viewBox="0 4 96 80" aria-hidden="true"><path d="M14 62 A34 34 0 0 1 82 62 Z" fill="#f2b632"/><line x1="87.4" y1="55.1" x2="103.1" y2="52.3" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="82.6" y1="42.0" x2="96.5" y2="34.0" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="73.7" y1="31.4" x2="84.0" y2="19.1" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="61.7" y1="24.4" x2="67.2" y2="9.4" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="48.0" y1="22.0" x2="48.0" y2="6.0" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="34.3" y1="24.4" x2="28.8" y2="9.4" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="22.3" y1="31.4" x2="12.0" y2="19.1" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="13.4" y1="42.0" x2="-0.5" y2="34.0" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="8.6" y1="55.1" x2="-7.1" y2="52.3" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="4" y1="70" x2="92" y2="70" stroke="#2f69c2" stroke-width="4" stroke-linecap="round"/></svg><b>Sunshine<br>Translation Services</b></a>
-<div class="ct"><span data-t="ct">Certified translations</span></div>
-<div class="role" style="font-size:17px"><span data-t="tl">Matt Yinger · Translator</span></div>
 </main>
 <script>
 /* show the card in the phone's language (English, Russian, Ukrainian or German) */
-(function(){var L=(navigator.languages&&navigator.languages[0]||navigator.language||'en').slice(0,2).toLowerCase();var D={"ru": {"lic": "Агентство недвижимости<br><span>Южная Каролина</span>", "role": "Ответственный брокер · CIPS", "save": "Сохранить в контакты", "call": "Позвонить", "email": "Написать", "re": "Недвижимость", "tr": "Переводы", "join": "совместно с", "ct": "Сертифицированные переводы", "tl": "Мэтт Йингер · переводчик"}, "uk": {"lic": "Агентство нерухомості<br><span>Південна Кароліна</span>", "role": "Відповідальний брокер · CIPS", "save": "Зберегти в контакти", "call": "Зателефонувати", "email": "Написати", "re": "Нерухомість", "tr": "Переклади", "join": "спільно з", "ct": "Сертифіковані переклади", "tl": "Метт Їнґер · перекладач"}, "de": {"lic": "Immobilienmaklerbüro<br><span>South Carolina</span>", "role": "Broker-In-Charge · CIPS", "save": "In Kontakten speichern", "call": "Anrufen", "email": "E-Mail", "re": "Immobilien", "tr": "Übersetzungen", "join": "in Zusammenarbeit mit", "ct": "Beglaubigte Übersetzungen", "tl": "Matt Yinger · Übersetzer"}};var d=D[L];if(!d)return;document.documentElement.lang=L;
+(function(){var L=(navigator.languages&&navigator.languages[0]||navigator.language||'en').slice(0,2).toLowerCase();var D={"ru": {"lic": "Агентство недвижимости<br><span>Южная Каролина</span>", "role": "Ответственный брокер · CIPS", "save": "Сохранить в контакты", "re": "Недвижимость", "tr": "Переводы"}, "uk": {"lic": "Агентство нерухомості<br><span>Південна Кароліна</span>", "role": "Відповідальний брокер · CIPS", "save": "Зберегти в контакти", "re": "Нерухомість", "tr": "Переклади"}, "de": {"lic": "Immobilienmaklerbüro<br><span>South Carolina</span>", "role": "Broker-In-Charge · CIPS", "save": "In Kontakten speichern", "re": "Immobilien", "tr": "Übersetzungen"}};var d=D[L];if(!d)return;document.documentElement.lang=L;
 document.querySelectorAll('[data-t]').forEach(function(e){var v=d[e.getAttribute('data-t')];if(v!=null)e.innerHTML=v;});})();
 </script>
 <script>
