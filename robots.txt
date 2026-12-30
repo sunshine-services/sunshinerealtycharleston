@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /matt/matt-yinger.vcf
 
 Sitemap: https://sunshinerealtycharleston.com/sitemap.xml
